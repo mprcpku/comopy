@@ -1,4 +1,4 @@
-from comopy import HDLStage, IRStage, JobPipeline, SimulatorStage
+from comopy import IRStage, JobPipeline, SimulatorStage, SRStage
 
 from ..config import MLEN, RESET_PC
 from ..darksocv import DarkSocv
@@ -19,7 +19,7 @@ def print_regs(top: DarkSocv):
 
 def test_I_R_U_insns():
     top = DarkSocv(name="darksocv")
-    pipeline = JobPipeline(HDLStage(), IRStage(), SimulatorStage())
+    pipeline = JobPipeline(SRStage(), IRStage(), SimulatorStage())
     pipeline(top)
 
     # addi x0, x0, 0 (nop)
@@ -156,7 +156,7 @@ def test_I_R_U_insns():
 
 def test_load_store():
     top = DarkSocv(name="darksocv")
-    pipeline = JobPipeline(HDLStage(), IRStage(), SimulatorStage())
+    pipeline = JobPipeline(SRStage(), IRStage(), SimulatorStage())
     pipeline(top)
 
     # addi x0, x0, 0 (nop)
@@ -251,7 +251,7 @@ def test_load_store():
 
 def test_loop_jal():
     top = DarkSocv(name="darksocv")
-    pipeline = JobPipeline(HDLStage(), IRStage(), SimulatorStage())
+    pipeline = JobPipeline(SRStage(), IRStage(), SimulatorStage())
     pipeline(top)
 
     # addi x0, x0, 0 (nop)
@@ -334,7 +334,7 @@ def test_boot_memcpy(project_path):
     mem = read_mem_hex(memfile)
 
     top = DarkSocv(name="darksocv")
-    pipeline = JobPipeline(HDLStage(), IRStage(), SimulatorStage())
+    pipeline = JobPipeline(SRStage(), IRStage(), SimulatorStage())
     pipeline(top)
 
     sim = top.simulator
@@ -368,7 +368,7 @@ def run_boot_app():
     mem = read_mem_hex(memfile)
 
     top = DarkSocv(name="darksocv")
-    pipeline = JobPipeline(HDLStage(), IRStage(), SimulatorStage())
+    pipeline = JobPipeline(SRStage(), IRStage(), SimulatorStage())
     pipeline(top)
 
     sim = top.simulator

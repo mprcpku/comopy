@@ -1,6 +1,6 @@
 # ComoPy: Co-modeling tools for hardware generation with Python
 #
-# Copyright (C) 2024-2025 Microprocessor R&D Center (MPRC), Peking University
+# Copyright (C) 2024-2026 Microprocessor R&D Center (MPRC), Peking University
 # SPDX-License-Identifier: MIT
 #
 # Author: Chun Yang
@@ -13,11 +13,12 @@ Build Python extension module from verilated model.
 import os
 import subprocess
 from pathlib import Path
+from typing import Any
 
 import setuptools
 from pybind11.setup_helpers import Pybind11Extension, build_ext
 
-from comopy.hdl import CircuitNode, RawModule
+from comopy.spyre import CircuitNode, RawModule
 from comopy.translator import BaseTranslator
 from comopy.utils import BasePass
 
@@ -51,7 +52,7 @@ class CompilationPass(BasePass):
 
         return tree
 
-    def verilate(self):
+    def verilate(self) -> None:
         options = [
             "--cc",
             "--no-timing",
@@ -89,7 +90,7 @@ class CompilationPass(BasePass):
                 f"Current PATH: {env_path}"
             ) from None
 
-    def build_extension(self):
+    def build_extension(self) -> None:
         include_path = self.__verilator_include_path()
         binding_file = self.dest_dir / f"V{self.top_module_name}_binding.cpp"
         verilated_sources = sorted(self.obj_dir.glob("*.cpp"))
@@ -115,14 +116,15 @@ class CompilationPass(BasePass):
         ]
 
         # Build extension using setuptools
+        options: dict[str, dict[str, Any]] = {
+            "build": {"build_base": str(self.dest_dir)},
+            "build_ext": {"inplace": False},
+        }
         setuptools.setup(
             name=f"V{self.top_module_name}",
             ext_modules=ext_modules,
             cmdclass={"build_ext": build_ext},
-            options={
-                "build": {"build_base": str(self.dest_dir)},
-                "build_ext": {"inplace": False},
-            },
+            options=options,
             zip_safe=False,
             script_args=["build_ext", "--force"],
         )
@@ -152,7 +154,7 @@ class CompilationPass(BasePass):
 
         return include_path
 
-    def setup_vsimulator(self):
+    def setup_vsimulator(self) -> None:
         ext_name = f"V{self.top_module_name}"
         found_files = []
         for root, _, files in os.walk(self.dest_dir):

@@ -4,7 +4,7 @@
 import pytest
 
 import comopy.testcases.ex_HDLBits_no_conn as ex
-from comopy import HDLStage, IRStage
+from comopy import IRStage, SRStage
 from comopy.config import TranslatorConfig, comopy_context
 from comopy.translator.setup_translator import SetupTranslator
 from comopy.translator.verilog_translator import VerilogTranslator
@@ -12,24 +12,26 @@ from comopy.translator.verilog_translator import VerilogTranslator
 
 def test_SetupTranslator_call():
     sv_top = (
+        "`timescale 1ns / 1ps\n"
+        "\n"
         "module Wire1(\n"
-        "  input  wire in_,\n"
-        "  output wire out\n"
+        "  input  in_,\n"
+        "  output out\n"
         ");\n"
         "\n"
         "  // Variables for output ports\n"
-        "  logic __out_bits;\n"
+        "  logic __out;\n"
         "\n"
-        "  // @comb update():\n"
+        "  // @comb update()\n"
         "  always_comb\n"
-        "    __out_bits = in_;\n"
+        "    __out = in_;\n"
         "\n"
-        "  assign out = __out_bits;\n"
-        "endmodule"
+        "  assign out = __out;\n"
+        "endmodule\n"
     )
 
     top = ex.Wire1(name="top")
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     tree_trans = SetupTranslator()(tree_ir)
     assert tree_trans is tree_ir
@@ -49,7 +51,7 @@ def test_SetupTranslator_call():
 def test_SetupTranslator_error(tmp_path):
     """Test SetupTranslator validation of dest_dir configuration."""
     top = ex.Wire1(name="top")
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
 
     # Relative path

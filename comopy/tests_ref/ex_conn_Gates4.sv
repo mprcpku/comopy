@@ -1,20 +1,23 @@
+`timescale 1ns / 1ps
+
 module Gates4(
-  input  wire [3:0] in_,
-  output wire       out_and,
-                    out_or,
-                    out_xor
+  input  [3:0] in_,
+  output       out_and,
+               out_or,
+               out_xor
 );
 
   // Variables for output ports
-  logic __out_and_bits;
-  logic __out_or_bits;
-  logic __out_xor_bits;
+  logic __out_and;
+  logic __out_or;
+  logic __out_xor;
 
-  assign __out_and_bits = &in_;
-  assign __out_or_bits = |in_;
-  assign __out_xor_bits = ^in_;
+  // @build connect()
+  assign __out_and = &in_;
+  assign __out_or = |in_;
+  assign __out_xor = ^in_;
 
-  assign out_and = __out_and_bits;
-  assign out_or = __out_or_bits;
-  assign out_xor = __out_xor_bits;
+  assign out_and = __out_and;
+  assign out_or = __out_or;
+  assign out_xor = __out_xor;
 endmodule

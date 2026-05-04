@@ -1,6 +1,6 @@
 # ComoPy: Co-modeling tools for hardware generation with Python
 #
-# Copyright (C) 2024-2025 Microprocessor R&D Center (MPRC), Peking University
+# Copyright (C) 2024-2026 Microprocessor R&D Center (MPRC), Peking University
 # SPDX-License-Identifier: MIT
 #
 # Author: Chun Yang
@@ -12,7 +12,7 @@ Generate Python bindings for Verilated modules.
 
 import jinja2
 
-from comopy.hdl import CircuitNode, RawModule, Wire
+from comopy.spyre import CircuitNode, RawModule, Wire
 from comopy.translator import BaseTranslator
 from comopy.utils import BasePass
 
@@ -39,7 +39,7 @@ class BindingPass(BasePass):
     top_inputs: list[tuple[str, str]]  # list of (port_name, port_type)
     top_outputs: list[tuple[str, str]]  # list of (port_name, port_type)
 
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
         self.templates = {}
         env = jinja2.Environment(
@@ -71,7 +71,7 @@ class BindingPass(BasePass):
 
         return tree
 
-    def __collect_top_ports(self, top_module: RawModule):
+    def __collect_top_ports(self, top_module: RawModule) -> None:
         self.top_inputs = []
         self.top_outputs = []
         for port in top_module.all_ports:

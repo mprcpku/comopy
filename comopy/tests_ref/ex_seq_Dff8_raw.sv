@@ -1,15 +1,17 @@
+`timescale 1ns / 1ps
+
 module Dff8_raw(
-  input  wire       clk,
-  input  wire [7:0] d,
-  output wire [7:0] q
+  input        clk,
+  input  [7:0] d,
+  output [7:0] q
 );
 
   // Variables for output ports
-  logic [7:0] __q_bits;
+  logic [7:0] __q;
 
-  // @seq update_ff():
+  // @seq update_ff()
   always @(posedge clk)
-    __q_bits <= d;
+    __q <= d;
 
-  assign q = __q_bits;
+  assign q = __q;
 endmodule

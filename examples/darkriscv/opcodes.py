@@ -2,7 +2,7 @@
 RISC-V opcodes.
 """
 
-from comopy.bits import b7  # type: ignore
+from comopy.bits import b7
 
 # lui   rd,imm[31:12]
 LUI = b7(0b01101_11)

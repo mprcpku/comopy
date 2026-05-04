@@ -58,7 +58,7 @@ def test_SetupSimulator_top():
             s.out /= ~s.sum
 
     top = Top(name="top")
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     assert top.simulator is None
     assert not top.simulating
@@ -133,7 +133,7 @@ def test_SetupSimulator_auto():
                 s.top_reg <<= s.data
 
     top = Top(name="top")
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     with comopy_context(sim_config=SimulatorConfig.auto()):
         SetupSimulator()(tree_ir)

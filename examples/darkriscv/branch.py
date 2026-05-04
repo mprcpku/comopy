@@ -2,8 +2,8 @@
 Branch unit of DarkRiscv core.
 """
 
-from comopy import Bool, Input, Logic, Output, RawModule, build
-from comopy.bits import b3  # type: ignore
+from comopy import Input, Logic, Output, RawModule, build
+from comopy.bits import b3
 
 # FCT3 opcodes for branch
 EQ = b3(0b000)

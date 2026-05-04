@@ -1,14 +1,16 @@
+`timescale 1ns / 1ps
+
 module Notgate(
-  input  wire in_,
-  output wire out
+  input  in_,
+  output out
 );
 
   // Variables for output ports
-  logic __out_bits;
+  logic __out;
 
-  // @comb update():
+  // @comb update()
   always_comb
-    __out_bits = ~in_;
+    __out = ~in_;
 
-  assign out = __out_bits;
+  assign out = __out;
 endmodule

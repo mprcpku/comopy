@@ -3,31 +3,31 @@
 
 import pytest
 
-import comopy.hdl as HDL
+import comopy.spyre as sr
 from comopy.bits import b4  # type: ignore
 from comopy.testcases.base_test_case import BaseTestCase
 
 
 class TestRawModule(BaseTestCase):
     # Module
-    class Top(HDL.RawModule):
-        @HDL.build
+    class Top(sr.RawModule):
+        @sr.build
         def build_all(s):
-            s.in1 = HDL.Input(4)
-            s.in2 = HDL.Input(4)
-            s.in3 = HDL.Input(4)
-            s.out = HDL.Output(4)
+            s.in1 = sr.Input(4)
+            s.in2 = sr.Input(4)
+            s.in3 = sr.Input(4)
+            s.out = sr.Output(4)
 
-        @HDL.comb
+        @sr.comb
         def update(s):
             s.out /= s.in1 | s.in2 ^ s.in3
 
     # I/O
-    class IO(HDL.IOStruct):
-        in1 = HDL.Input(4)
-        in2 = HDL.Input(4)
-        in3 = HDL.Input(4)
-        out = HDL.Output(4)
+    class IO(sr.IOStruct):
+        in1 = sr.Input(4)
+        in2 = sr.Input(4)
+        in3 = sr.Input(4)
+        out = sr.Output(4)
 
     # Test vector
     TV = [
@@ -38,9 +38,9 @@ class TestRawModule(BaseTestCase):
 
     # Expected SystemVerilog output
     SV = (
-        "  // @comb update():\n"
+        "  // @comb update()\n"
         "  always_comb\n"
-        "    __out_bits = in1 | in2 ^ in3;\n"
+        "    __out = in1 | in2 ^ in3;\n"
         "\n"
     )
 
@@ -49,15 +49,15 @@ class TestRawModule(BaseTestCase):
         self.translate(self.Top(name="top"), self.SV)
 
 
-class Top(HDL.RawModule):
-    @HDL.build
+class Top(sr.RawModule):
+    @sr.build
     def build_all(s):
-        s.in1 = HDL.Input(4)
-        s.in2 = HDL.Input(4)
-        s.in3 = HDL.Input(4)
-        s.out = HDL.Output(4)
+        s.in1 = sr.Input(4)
+        s.in2 = sr.Input(4)
+        s.in3 = sr.Input(4)
+        s.out = sr.Output(4)
 
-    @HDL.comb
+    @sr.comb
     def update(s):
         s.out /= s.in1 | s.in2 ^ s.in3
 
@@ -86,11 +86,11 @@ class TestNoIO(BaseTestCase):
 class TestMismatchedData(BaseTestCase):
     top = Top(name="top")
 
-    class IO(HDL.IOStruct):
-        in1 = HDL.Input(4)
-        in2 = HDL.Input(4)
-        in3 = HDL.Input(4)
-        out = HDL.Output(4)
+    class IO(sr.IOStruct):
+        in1 = sr.Input(4)
+        in2 = sr.Input(4)
+        in3 = sr.Input(4)
+        out = sr.Output(4)
 
     TV = [
         IO(),
@@ -106,9 +106,9 @@ class TestMismatchedData(BaseTestCase):
 class TestMismatchedIO(BaseTestCase):
     top = Top(name="top")
 
-    class IO(HDL.IOStruct):
-        in_ = HDL.Input(4)
-        out = HDL.Output(4)
+    class IO(sr.IOStruct):
+        in_ = sr.Input(4)
+        out = sr.Output(4)
 
     TV = [
         IO(),
@@ -124,11 +124,11 @@ class TestMismatchedIO(BaseTestCase):
 class TestCombFailed(BaseTestCase):
     top = Top(name="top")
 
-    class IO(HDL.IOStruct):
-        in1 = HDL.Input(4)
-        in2 = HDL.Input(4)
-        in3 = HDL.Input(4)
-        out = HDL.Output(4)
+    class IO(sr.IOStruct):
+        in1 = sr.Input(4)
+        in2 = sr.Input(4)
+        in3 = sr.Input(4)
+        out = sr.Output(4)
 
     TV = [
         IO(),

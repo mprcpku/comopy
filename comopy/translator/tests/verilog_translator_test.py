@@ -2,31 +2,33 @@
 #
 
 import comopy.testcases.ex_HDLBits_no_conn as ex
-from comopy import HDLStage, IRStage, JobPipeline
+from comopy import IRStage, JobPipeline, SRStage
 from comopy.ir.circt_ir import ir_to_raw_str, ir_to_str
 from comopy.translator.verilog_translator import VerilogTranslator
 
 
 def test_VerilogTranslator_emit():
     sv_top = (
+        "`timescale 1ns / 1ps\n"
+        "\n"
         "module Wire1(\n"
-        "  input  wire in_,\n"
-        "  output wire out\n"
+        "  input  in_,\n"
+        "  output out\n"
         ");\n"
         "\n"
         "  // Variables for output ports\n"
-        "  logic __out_bits;\n"
+        "  logic __out;\n"
         "\n"
-        "  // @comb update():\n"
+        "  // @comb update()\n"
         "  always_comb\n"
-        "    __out_bits = in_;\n"
+        "    __out = in_;\n"
         "\n"
-        "  assign out = __out_bits;\n"
-        "endmodule"
+        "  assign out = __out;\n"
+        "endmodule\n"
     )
 
     top = ex.Wire1()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     trans = VerilogTranslator(tree_ir)
 
@@ -36,7 +38,7 @@ def test_VerilogTranslator_emit():
 
 def test_VerilogTranslator_debug(project_path):
     module = ex.Wire1()
-    pipeline = JobPipeline(HDLStage(), IRStage())
+    pipeline = JobPipeline(SRStage(), IRStage())
     tree_ir = pipeline(module)
     sv = VerilogTranslator(tree_ir).emit()
 

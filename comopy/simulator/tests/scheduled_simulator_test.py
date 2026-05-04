@@ -30,7 +30,7 @@ def test_ScheduledSimulator_ordered_comb():
             s.out /= ~s.sum
 
     top = Ordered()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     assert top.simulator is None
     assert not top.simulating
@@ -83,7 +83,7 @@ def test_ScheduledSimulator_unordered_comb():
             s.b /= s.in2 - 1
 
     top = Unordered()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     assert top.simulator is None
     assert not top.simulating
@@ -124,7 +124,7 @@ def test_ScheduledSimulator_ordered_conn():
             s.out @= ~s.sum
 
     top = Ordered()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     assert top.simulator is None
     assert not top.simulating
@@ -176,7 +176,7 @@ def test_ScheduledSimulator_unordered_conn_comb():
             s.b /= s.in2 - 1
 
     top = Unordered()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     assert top.simulator is None
     assert not top.simulating
@@ -217,7 +217,7 @@ def test_ScheduledSimulator_conn_loop():
             s.Qn @= ~(s.Rn & s.Q)
 
     top = DLatchConn()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
 
     error = r"Cycle .* \[conn\]s.Q -> \[conn\]s.Qn -> \[conn\]s.Q"
@@ -244,7 +244,7 @@ def test_ScheduledSimulator_seq_conn():
             s.reg2 <<= s.reg1  # Uses old value of reg1
 
     top = SeqConn()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     sim = ScheduledSimulator(tree_ir)
 
@@ -288,7 +288,7 @@ def test_ScheduledSimulator_seq_comb():
             s.data_out /= s.reg1 << 2
 
     top = CombSeqComb()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     sim = ScheduledSimulator(tree_ir)
 
@@ -343,7 +343,7 @@ def test_ScheduledSimulator_seq_loop():
             s.seq_reg <<= s.input_data
 
     top = CombLoopWithSeq()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
 
     error = (
@@ -370,7 +370,7 @@ def test_ScheduledSimulator_holding_error():
                 s.reg <<= s.data
 
     top = SimpleFlipFlop()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     sim = ScheduledSimulator(tree_ir)
 
@@ -439,7 +439,7 @@ def test_ScheduledSimulator_seq_inst():
                 s.top_reg <<= s.data_in
 
     top = TopWithSubSeq(name="top")
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     with comopy_context(sim_config=SimulatorConfig.scheduled()):
         SetupSimulator()(tree_ir)
@@ -511,7 +511,7 @@ def test_ScheduledSimulator_submodule_holding_error():
             s.sub = SubFlipFlop(s.in_, s.en, s.out)
 
     top = TopModule(name="top")
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     with comopy_context(sim_config=SimulatorConfig.scheduled()):
         SetupSimulator()(tree_ir)

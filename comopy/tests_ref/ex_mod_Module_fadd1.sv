@@ -1,18 +1,21 @@
+`timescale 1ns / 1ps
+
 module Module_fadd1(
-  input  wire a,
-              b,
-              cin,
-  output wire sum,
-              cout
+  input  a,
+         b,
+         cin,
+  output sum,
+         cout
 );
 
   // Variables for output ports
-  logic __sum_bits;
-  logic __cout_bits;
+  logic __sum;
+  logic __cout;
 
-  assign __sum_bits = a ^ b ^ cin;
-  assign __cout_bits = a & b | a & cin | b & cin;
+  // @build build_all()
+  assign __sum = a ^ b ^ cin;
+  assign __cout = a & b | a & cin | b & cin;
 
-  assign sum = __sum_bits;
-  assign cout = __cout_bits;
+  assign sum = __sum;
+  assign cout = __cout;
 endmodule

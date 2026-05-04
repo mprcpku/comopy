@@ -2,8 +2,8 @@
 ALU of DarkRiscv core.
 """
 
-from comopy import Bool, Input, Logic, Output, RawModule, build
-from comopy.bits import b3  # type: ignore
+from comopy import Input, Logic, Output, RawModule, build
+from comopy.bits import b3
 
 # FCT3 opcodes for ALU
 ADD = b3(0b000)  # ADD: FCT7 = 0000000, SUB: FCT7 = 0100000

@@ -1,0 +1,290 @@
+
+==== AssembleSR ====
+
+> File 'comopy/spyre/tests/assemble_sr_test.py', line 463, in _print_assembly_error()
+>         AssembleSR()(top)
+SPYRE error: 'Rebuild(_Unknown_)' has already been assembled.
+- Cannot assemble the top module from an assembled object.
+
+> File 'comopy/spyre/tests/assemble_sr_test.py', line 313, in construct()
+>             self.child = CircuitObject()
+SPYRE error: Cannot overwrite attribute 'child'.
+- Calling one builder in another builder?
+
+> File 'comopy/spyre/tests/assemble_sr_test.py', line 326, in reassign()
+>             self.child = CircuitObject()
+SPYRE error: Cannot overwrite attribute 'child'.
+- Calling one builder in another builder?
+
+> File 'comopy/spyre/tests/assemble_sr_test.py', line 335, in build_all()
+>             self.child = 1
+SPYRE error: Cannot overwrite attribute 'child'.
+- Calling one builder in another builder?
+
+> File 'comopy/spyre/tests/assemble_sr_test.py', line 343, in build_child()
+>             self.child = CircuitObject()
+SPYRE error: Cannot overwrite attribute 'child'.
+- Calling one builder in another builder?
+
+> File 'comopy/spyre/tests/assemble_sr_test.py', line 355, in build_all()
+>             self.assemble = Logic()
+SPYRE error: Cannot overwrite callable attribute 'assemble'.
+
+> File 'comopy/spyre/tests/assemble_sr_test.py', line 367, in build_all()
+>             self.child = self.out_obj
+SPYRE error: 'CircuitObject(out_obj)' has already been assembled.
+- Creating an alias for a circuit object?
+
+> File 'comopy/spyre/tests/assemble_sr_test.py', line 381, in alias()
+>             self.child1 = self.child
+SPYRE error: 'CircuitObject(child)' has already been assembled.
+- Creating an alias for a circuit object?
+
+> File 'comopy/spyre/tests/assemble_sr_test.py', line 393, in build_all()
+>             self.PARAM = LocalParam(8)
+SPYRE error: Cannot overwrite module parameter 'PARAM'.
+
+> File 'comopy/spyre/tests/assemble_sr_test.py', line 403, in build_all()
+>             self.PARAM = Logic(8).output()
+SPYRE error: Cannot overwrite module parameter 'PARAM'.
+
+> File 'comopy/spyre/tests/assemble_sr_test.py', line 411, in build_all()
+>             self.PARAM = LocalParam(8.0)
+SPYRE error: Invalid value type 'float' for LocalParam.
+
+> File 'comopy/spyre/tests/assemble_sr_test.py', line 420, in build_all()
+>             self.PARAM = LocalParam(self.in_)
+SPYRE error: Invalid value type 'Logic' for LocalParam.
+
+> File 'comopy/spyre/tests/assemble_sr_test.py', line 428, in build_all()
+>             self.PARAM = ParamConst(8)
+SPYRE error: Cannot create ParamConst attributes in a module.
+- Use LocalParam for local parameters.
+
+> File 'comopy/spyre/tests/assemble_sr_test.py', line 438, in build_all()
+>             self.N = self.WIDTH + self.in_
+SPYRE error: LocalParam requires a constant expression.
+
+> File 'comopy/spyre/tests/assemble_sr_test.py', line 448, in build_sub()
+>             self.child = CircuitObject()
+SPYRE error: Cannot overwrite attribute 'child'.
+- Calling one builder in another builder?
+
+==== Module ====
+
+SPYRE error: Tagged ClassBuilder.builder is not a function.
+- Tagged method for builder or behavior must be a function.
+
+SPYRE error: Tagged Redefined.build_ports() is not current Redefined.build_ports().
+- Class Redefined or method Redefined.build_ports() was redefined?
+
+SPYRE error: Tagged Redefined.build_ports() is not found in Redefined.
+- Class Redefined was redefined?
+
+SPYRE error: Tagged DupBlock.update() is not current DupBlock.update().
+- Class DupBlock or method DupBlock.update() was redefined?
+
+SPYRE error: Tagged methods in PropertyName cannot override RawModule names: all_ports
+
+SPYRE error: Tagged methods in ClassAttr cannot override RawModule names: _auto_ports
+
+SPYRE error: Tagged methods in AttrName cannot override RawModule names: _simulator
+
+SPYRE error: Tagged methods in ClassMethod cannot override RawModule names: get_comb_blocks
+
+SPYRE error: Tagged methods in MethodName cannot override RawModule names: connect_submodule
+
+SPYRE error: Tagged methods in ConnBuilder cannot override RawModule names: _connect_submodule_port
+
+SPYRE error: Duplicated auto port names in module DupAutoPorts: clk, rst_n
+
+> File 'comopy/spyre/tests/raw_module_test.py', line 533, in build_all()
+>             s.in2 = Input(8).input()
+SPYRE error: Cannot change signal direction.
+
+> File 'comopy/spyre/tests/raw_module_test.py', line 554, in build_all()
+>             s.sub = Sub(s.in1, s.in2, s.out, s.out)
+SPYRE error: Sub() expects 3 port arguments, got 4.
+
+> File 'comopy/spyre/tests/raw_module_test.py', line 565, in build_all()
+>             s.sub = Sub(a=s.in1, b=s.in2, y=s.out)
+SPYRE error: Invalid port name 'y' in Sub().
+
+> File 'comopy/spyre/tests/raw_module_test.py', line 576, in build_all()
+>             s.sub = Sub(s.in1, b=s.in2, x=s.out)
+SPYRE error: Sub() cannot mix ordered and named port connections.
+
+> File 'comopy/spyre/tests/raw_module_test.py', line 587, in build_all()
+>             s.sub = Sub(s.in1, s.in2, 0)
+SPYRE error: Cannot connect output port 'x' to 'int' value.
+
+> File 'comopy/spyre/tests/raw_module_test.py', line 606, in build_all()
+>             s.incr = IncrLocalParamMP()
+SPYRE error: LocalParam cannot be used as a class attribute.
+- Use ModuleParam for module parameters.
+
+> File 'comopy/spyre/tests/raw_module_test.py', line 623, in build_all()
+>             s.incr = IncrModuleParamExpr()
+SPYRE error: Cannot create a module parameter with an expression.
+
+> File 'comopy/spyre/tests/raw_module_test.py', line 640, in build_all()
+>             s.incr = IncrParamConstExpr()
+SPYRE error: Cannot create a module parameter with an expression.
+
+> File 'comopy/spyre/tests/raw_module_test.py', line 657, in build_all()
+>             s.incr = IncrParamConstMP()
+SPYRE error: ParamConst cannot be used as a class attribute.
+- Use ModuleParam for module parameters.
+
+> File 'comopy/spyre/tests/raw_module_test.py', line 675, in build_all()
+>             s.incr = IncrParamAlias()
+SPYRE error: Module parameter 'W2' cannot be an alias of another module parameter.
+
+> File 'comopy/spyre/tests/raw_module_test.py', line 692, in build_all()
+>             s.m = GetParamWidthDefault(VALUE=b8(1))
+SPYRE error: Parameterized module parameter 'VALUE' does not support a default value.
+
+> File 'comopy/spyre/tests/raw_module_test.py', line 709, in build_all()
+>             s.m = GetParamWidth()
+SPYRE error: Parameterized module parameter 'VALUE' requires a value at instantiation.
+
+> File 'comopy/spyre/tests/raw_module_test.py', line 727, in build_all()
+>             s.incr = Incr(WIDTH=b4(8))
+SPYRE error: Invalid value type for parameter 'WIDTH', expected int.
+
+> File 'comopy/spyre/tests/raw_module_test.py', line 735, in build_all()
+>             s.incr = Incr(STEP=8)
+SPYRE error: Invalid value type for parameter 'STEP', expected Bits4.
+
+> File 'comopy/spyre/tests/raw_module_test.py', line 743, in build_all()
+>             s.incr = Incr(STEP=b8(8))
+SPYRE error: Invalid value type for parameter 'STEP', expected Bits4.
+
+> File 'comopy/spyre/tests/raw_module_test.py', line 753, in build_all()
+>             s.incr = Incr(STEP=s.DEFAULT_STEP + 1)
+SPYRE error: Invalid value type for parameter 'STEP', expected Bits4.
+
+> File 'comopy/spyre/tests/raw_module_test.py', line 761, in build_all()
+>             s.m = GetParamWidth(WIDTH=16, VALUE=b8(1))  # WIDTH changed
+SPYRE error: Invalid value type for parameter 'VALUE', expected Bits16.
+
+> File 'comopy/spyre/tests/raw_module_test.py', line 768, in build_all()
+>             s.m = GetParamWidth(VALUE=b4(1))  # VALUE not matches WIDTH
+SPYRE error: Invalid value type for parameter 'VALUE', expected Bits8.
+
+> File 'comopy/spyre/tests/raw_module_test.py', line 778, in build_all()
+>             s.m = GetParamWidth(WIDTH=s.DW, VALUE=Bits(s.DW, 1))
+SPYRE error: Parameter 'VALUE' cannot be assigned a Bits literal with a parameterized width. Use a ModuleParam reference instead.
+
+> File 'comopy/spyre/tests/module_test.py', line 127, in build_sub()
+>             s.clk = Input()
+SPYRE error: Cannot overwrite attribute 'clk'.
+- Calling one builder in another builder?
+
+> File 'comopy/spyre/tests/module_test.py', line 138, in build_all()
+>             s.sub = Sub(clk=s.clk)
+SPYRE error: Port 'clk' has been auto-connected.
+
+==== Connectable ====
+
+> File 'comopy/spyre/tests/connectable_test.py', line 222, in connect()
+>             s.out /= 0
+SPYRE error: /= (blocking assignment) is a simulation-time API.
+
+> File 'comopy/spyre/tests/connectable_test.py', line 231, in connect()
+>             s.out <<= 0
+SPYRE error: <<= (nonblocking assignment) is a simulation-time API.
+
+> File 'comopy/spyre/tests/connectable_test.py', line 241, in connect()
+>             s.out @= s.in1
+SPYRE error: Width mismatch for assignment: LHS Bits4, RHS Bits8.
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/spyre/tests/connectable_test.py', line 256, in connect()
+>             s.out @= s.in1
+SPYRE error: Multiple drivers are not allowed for 'Wire'.
+- Calling one builder in another builder?
+
+> File 'comopy/spyre/tests/connectable_test.py', line 267, in connect()
+>             s.out[4:] @= s.in1[4:]
+SPYRE error: Multiple drivers are not allowed for 'SignalSlice'.
+- Calling one builder in another builder?
+
+> File 'comopy/spyre/tests/connectable_test.py', line 280, in connect()
+>             s.out @= s.in1
+SPYRE error: Multiple drivers are not allowed for 'Wire'.
+- Calling one builder in another builder?
+
+> File 'comopy/spyre/tests/connectable_test.py', line 290, in connect()
+>             cat(s.out[:4], s.out[2:])[:] @= cat(rep(2, s.in1[7]), s.in1)
+SPYRE error: Cannot assign to Bits10: immutable Bits10.
+
+> File 'comopy/spyre/tests/connectable_test.py', line 300, in connect()
+>             rep(2, s.out)[:] @= rep(2, s.in1)
+SPYRE error: Cannot assign to Bits16: immutable Bits16.
+
+> File 'comopy/spyre/tests/connectable_test.py', line 310, in connect()
+>             rep(0, s.out)[:] @= s.in1
+SPYRE error: Cannot directly access an empty signal bundle.
+
+> File 'comopy/spyre/tests/connectable_test.py', line 326, in connect_out()
+>             s.out @= s.in1
+SPYRE error: Multiple drivers are not allowed for 'Wire'.
+- Calling one builder in another builder?
+
+> File 'comopy/spyre/tests/connectable_test.py', line 337, in connect()
+>             s.out @= s.in1; s.out @= s.in1  # noqa: E702
+SPYRE error: Only one '@=' assignment per line is allowed.
+
+> File 'comopy/spyre/tests/connectable_test.py', line 348, in build_all()
+>             s.connect()
+SPYRE error: '@=' is only supported in builder methods tagged with @build.
+
+> File 'comopy/spyre/tests/connectable_test.py', line 363, in connect()
+>             s.out @= s.in1.ext(s.in1)
+SPYRE error: ext() argument must be an integer.
+
+> File 'comopy/spyre/tests/connectable_test.py', line 373, in connect()
+>             s.out @= s.in1.ext(1)
+SPYRE error: ext() argument must be greater than the current width 8.
+
+> File 'comopy/spyre/tests/connectable_test.py', line 383, in connect()
+>             s.out @= s.in1.ext(-1)
+SPYRE error: ext() argument must be greater than the current width 8.
+
+==== Packed structure & union ====
+
+> File 'comopy/spyre/tests/packed_struct_test.py', line 243, in build_all()
+>             s.ss = s.Struct()
+SPYRE error: Cannot overwrite attribute 'input' of PackedStruct.
+
+> File 'comopy/spyre/tests/packed_struct_test.py', line 256, in build_all()
+>             s.ss = s.Struct()
+SPYRE error: Directed signal 'in_' in packed structure 'Struct'.
+- Use IOStruct to organize directed I/O ports.
+
+> File 'comopy/spyre/tests/packed_struct_test.py', line 267, in build_all()
+>             s.ss = s.Struct()
+SPYRE error: Empty packed structure 'Struct'.
+
+==== I/O structure ====
+
+> File 'comopy/spyre/tests/io_struct_test.py', line 106, in build_all()
+>             s.ports = s.Ports()
+SPYRE error: Cannot overwrite attribute 'node' of IOStruct.
+
+> File 'comopy/spyre/tests/io_struct_test.py', line 117, in build_all()
+>             s.ports = s.Ports()
+SPYRE error: Undirected signal 'in1' in I/O structure 'Ports'.
+- Use PackedStruct to organize undirected signals.
+- Use port() or flipped() to specify direction for nested IOStruct.
+
+> File 'comopy/spyre/tests/io_struct_test.py', line 132, in build_all()
+>             s.outer = s.Outer()
+SPYRE error: Undirected signal 'a' in I/O structure 'Outer'.
+- Use PackedStruct to organize undirected signals.
+- Use port() or flipped() to specify direction for nested IOStruct.
+
+> File 'comopy/spyre/tests/io_struct_test.py', line 143, in build_all()
+>             s.ports = s.Ports()
+SPYRE error: Empty I/O structure 'Ports'.

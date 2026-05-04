@@ -1,6 +1,6 @@
 # ComoPy: Co-modeling tools for hardware generation with Python
 #
-# Copyright (C) 2024-2025 Microprocessor R&D Center (MPRC), Peking University
+# Copyright (C) 2024-2026 Microprocessor R&D Center (MPRC), Peking University
 # SPDX-License-Identifier: MIT
 #
 # Author: Chun Yang
@@ -21,7 +21,7 @@ class BasePass(ABC):
     """
 
     @abstractmethod
-    def __call__(self, input: Any):
+    def __call__(self, input: Any) -> Any:
         """Execute the pass."""
 
 
@@ -32,12 +32,12 @@ class PassGroup(BasePass):
     The group's final output is the result of the last pass.
     """
 
-    def __init__(self, *passes: BasePass):
+    def __init__(self, *passes: BasePass) -> None:
         assert passes
         assert all(isinstance(p, BasePass) for p in passes)
         self.passes = passes
 
-    def __call__(self, input: Any):
+    def __call__(self, input: Any) -> Any:
         output = input
         for p in self.passes:
             output = p(output)
@@ -54,7 +54,7 @@ class BaseStage:
     output. Subclasses may override input validation as needed.
     """
 
-    def __init__(self, pass_instance: BasePass, name=None):
+    def __init__(self, pass_instance: BasePass, name=None) -> None:
         super().__init__()
         assert isinstance(
             pass_instance, BasePass
@@ -66,10 +66,10 @@ class BaseStage:
     def name(self) -> str:
         return self._name
 
-    def check_input(self, input: Any):
+    def check_input(self, input: Any) -> None:
         """Validate the input. Raise an exception if invalid."""
 
-    def __call__(self, input):
+    def __call__(self, input: Any) -> Any:
         self.check_input(input)
         return self.pass_instance(input)
 
@@ -80,11 +80,11 @@ class JobPipeline:
     Each stage processes the output of the previous stage, forming a pipeline.
     """
 
-    def __init__(self, *stages: BaseStage):
+    def __init__(self, *stages: BaseStage) -> None:
         assert all(isinstance(s, BaseStage) for s in stages)
         self.stages = stages
 
-    def __call__(self, input: Any):
+    def __call__(self, input: Any) -> Any:
         output = input
         for stage in self.stages:
             output = stage(output)

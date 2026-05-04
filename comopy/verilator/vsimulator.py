@@ -1,6 +1,6 @@
 # ComoPy: Co-modeling tools for hardware generation with Python
 #
-# Copyright (C) 2024-2025 Microprocessor R&D Center (MPRC), Peking University
+# Copyright (C) 2024-2026 Microprocessor R&D Center (MPRC), Peking University
 # SPDX-License-Identifier: MIT
 #
 # Author: Chun Yang
@@ -15,20 +15,20 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any
 
-import comopy.hdl as HDL
+import comopy.spyre as sr
 from comopy.simulator.base_simulator import BaseSimulator
 
 
 class VSimulator(BaseSimulator):
 
-    _top_module: HDL.RawModule
+    _top_module: sr.RawModule
     _extension_path: Path
     _verilated_module: ModuleType
     _vsimulator: Any  # VSimulator in the loaded extension
     _started: bool
 
-    def __init__(self, top_module: HDL.RawModule, extension_path: Path):
-        assert isinstance(top_module, HDL.RawModule) and top_module.assembled
+    def __init__(self, top_module: sr.RawModule, extension_path: Path) -> None:
+        assert isinstance(top_module, sr.RawModule) and top_module.assembled
         assert isinstance(extension_path, Path) and extension_path.is_file()
         self._top_module = top_module
         self._extension_path = extension_path
@@ -52,7 +52,7 @@ class VSimulator(BaseSimulator):
         return py_module
 
     @property
-    def module(self) -> HDL.RawModule:
+    def module(self) -> sr.RawModule:
         """Get the associated RawModule object."""
         return self._top_module
 
@@ -65,16 +65,16 @@ class VSimulator(BaseSimulator):
             )
         return self._vsimulator.top
 
-    def start(self):
+    def start(self) -> None:
         """Start simulation."""
         self._vsimulator.start()
         self._started = True
 
-    def _init_all_module_ports(self):
+    def _init_all_module_ports(self) -> None:
         """Initialize all module ports. Internal use only for start()."""
         pass  # Not used
 
-    def stop(self):
+    def stop(self) -> None:
         """Stop simulation."""
         self._vsimulator.finish()
         self._started = False
@@ -84,9 +84,9 @@ class VSimulator(BaseSimulator):
         self._vsimulator.eval()
         return set()
 
-    def tick(self):
+    def tick(self) -> None:
         """Run one clock cycle."""
-        if not isinstance(self._top_module, HDL.Module):
+        if not isinstance(self._top_module, sr.Module):
             raise RuntimeError("tick() requires a Module with clock")
 
         top = self._vsimulator.top

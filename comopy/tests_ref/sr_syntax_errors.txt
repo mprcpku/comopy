@@ -1,0 +1,2429 @@
+
+==== StructurePass ====
+
+> File 'comopy/ir/tests/structure_pass_test.py', line 319, in build_all()
+>     s.a = CircuitObject()
+SPYRE error: Unsupported SPYRE object type 'CircuitObject'.
+
+> File 'comopy/ir/tests/structure_pass_test.py', line 330, in build_all()
+>     s.in_ = sr.Input(s.WIDTH)
+SPYRE error: Width of port 'in_' cannot be parameterized by a localparam.
+
+> File 'comopy/ir/tests/structure_pass_test.py', line 340, in build_all()
+>     s.in_ = sr.Input(s.WIDTH * 2)
+SPYRE error: Width of port 'in_' can only be parameterized by module parameters.
+
+> File 'comopy/ir/tests/structure_pass_test.py', line 357, in build_all()
+>     s.struct2 = s.Struct()
+SPYRE error: Type 'Struct' already declared with different definition.
+- Declared: !hw.struct<a: i8>
+- New:      !hw.struct<b: i8>
+
+> File 'comopy/ir/tests/structure_pass_test.py', line 368, in build_all()
+>     s.DEPTH = s.SIZE * 2
+SPYRE error: Invalid expression in definition of localparam 'DEPTH'.
+- In localparam definitions, references to other localparams are not allowed.
+- Only integer and Bits types are supported.
+
+> File 'comopy/ir/tests/structure_pass_test.py', line 399, in build_all()
+>     s.sub = s.SubModule(s.in_)
+SPYRE error: Assignment to enum input port 'state_in' requires the same enum type.
+
+> File 'comopy/ir/tests/structure_pass_test.py', line 417, in build_all()
+>     s.sub = s.SubModule(s.in_, s.out)
+SPYRE error: Assignment from output port 'state_out' to an enum requires the same enum type.
+
+> File 'comopy/ir/tests/structure_pass_test.py', line 438, in build_all()
+>     s.sub = s.SubModule(s.in_)
+SPYRE error: Parameterized width mismatch for input port 'in_'.
+
+> File 'comopy/ir/tests/structure_pass_test.py', line 460, in build_all()
+>     s.sub = s.SubModule(s.in_, DW=8)
+SPYRE error: Parameterized width mismatch for input port 'in_'.
+
+> File 'comopy/ir/tests/structure_pass_test.py', line 482, in build_all()
+>     s.sub = s.SubModule(s.in_, DW=s.WIDTH)
+SPYRE error: Parameterized width mismatch for input port 'in_'.
+
+> File 'comopy/ir/tests/structure_pass_test.py', line 505, in build_all()
+>     s.sub = s.SubModule(s.in_, DW=s.W2)
+SPYRE error: Parameterized width mismatch for input port 'in_'.
+
+> File 'comopy/ir/tests/structure_pass_test.py', line 525, in build_all()
+>     s.sub = s.SubModule(s.in_, s.out)
+SPYRE error: Parameterized width mismatch for output port 'out'.
+
+> File 'comopy/ir/tests/structure_pass_test.py', line 546, in build_all()
+>     s.sub = s.SubModule(s.in_, s.out, DW=8)
+SPYRE error: Parameterized width mismatch for output port 'out'.
+
+> File 'comopy/ir/tests/structure_pass_test.py', line 567, in build_all()
+>     s.sub = s.SubModule(s.in_, s.out, DW=s.WIDTH)
+SPYRE error: Parameterized width mismatch for output port 'out'.
+
+> File 'comopy/ir/tests/structure_pass_test.py', line 589, in build_all()
+>     s.sub = s.SubModule(s.in_, s.out, DW=s.W2)
+SPYRE error: Parameterized width mismatch for output port 'out'.
+
+==== FunctionParser ====
+
+> File 'comopy/ir/tests/function_parser_test.py', line 328, in build_all()
+>     s.out = sr.Output(8)
+SPYRE error: In module UndrivenOutput, output port 'out' is not driven.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 337, in build_all()
+>     s.temp = sr.Logic(8)
+SPYRE error: In UndrivenConn.build_all(), 'temp' is not driven.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 347, in build_all()
+>     s.temp = sr.Logic(8)
+SPYRE error: In UndrivenComb.update(), 'temp' is not driven.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 361, in build_all()
+>     s.temp = sr.Logic(8)
+SPYRE error: In UndrivenSeq.update_ff(), 'temp' is not driven.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 382, in build_all()
+>     s.sub = Sub(en=1, dout=s.out)
+SPYRE error: In UndrivenInstPort.sub, 'sub.din' is not driven.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 402, in build_all()
+>     s.sub = Sub(s.in1, s.out[:4])
+SPYRE error: Signal 'out' is not fully driven.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 420, in build_all()
+>     s.sub = Sub(s.in1[:4], s.swap.data[:4])
+SPYRE error: Signal 'swap.data' is not fully driven.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 436, in build_all()
+>     s.out @= s.in1 and s.in2
+>              ^^^^^^^^^^^^^^^
+SPYRE error: Boolean 'and' requires Bool() conversion.
+- Use Bool() to convert to boolean (Bits1).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 447, in build_all()
+>     s.out @= s.in1 or s.in2
+>              ^^^^^^^^^^^^^^
+SPYRE error: Boolean 'or' requires Bool() conversion.
+- Use Bool() to convert to boolean (Bits1).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 457, in build_all()
+>     s.out @= s.in1 or 5
+>              ^^^^^^^^^^
+SPYRE error: Boolean 'or' requires Bool() conversion.
+- Use Bool() to convert to boolean (Bits1).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 468, in build_all()
+>     s.out[s.idx] @= s.in_[0]
+>           ^^^^^
+SPYRE error: Connection (@=) requires constant index.
+- Use /= in @comb blocks for variable indexing.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 479, in build_all()
+>     s.out[s.idx, 4] @= s.in_[:4]
+>           ^^^^^
+SPYRE error: Connection (@=) requires constant start index.
+- Use /= in @comb blocks for variable indexing.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 491, in build_all()
+>     s.out[s.idx1 + s.idx2] @= s.in_[0]
+>           ^^^^^^^^^^^^^^^
+SPYRE error: Connection (@=) requires constant index.
+- Use /= in @comb blocks for variable indexing.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 501, in build_all()
+>     s.out[:4] @= s.in_[:4]
+>     ^^^^^^^^^
+SPYRE error: Signal 'out' is not fully driven.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 512, in build_all()
+>     cat(s.out1[:2], s.out2)[:] @= s.in_[:6]
+>     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Signal 'out1' is not fully driven.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 527, in build_all()
+>     s.enum @= s.in_
+>     ^^^^^^^^^^^^^^^
+SPYRE error: Enum assignment requires the same enum type.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 545, in build_all()
+>     s.enum1 @= s.enum2
+>     ^^^^^^^^^^^^^^^^^^
+SPYRE error: Enum assignment requires the same enum type.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 558, in build_all()
+>     s.out @= s.in_
+>     ^^^^^^^^^^^^^^
+SPYRE error: Parameterized width mismatch in assignment.
+- Both operands must have the same parameterized width.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 567, in update()
+> def update():  # pragma: no cover
+> ^^^^^^^
+SPYRE error: @comb block must take exactly one 'self' argument.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 575, in update()
+> def update(s, *args):  # pragma: no cover
+> ^^^^^^^
+SPYRE error: @comb block cannot use *args or **kwargs.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 582, in update()
+> def update(s, *, a, b):  # pragma: no cover
+> ^^^^^^^
+SPYRE error: @comb block cannot use *args or **kwargs.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 590, in update()
+> def update(self=0):  # pragma: no cover
+>                 ^
+SPYRE error: 'self' in @comb block cannot have a default value.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 600, in update_ff()
+> def update_ff():  # pragma: no cover
+> ^^^^^^^
+SPYRE error: @seq block must have a 'self' argument.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 608, in update_ff()
+> def update_ff(s, a, b, c):  # pragma: no cover
+> ^^^^^^^
+SPYRE error: @seq block must have at most 3 arguments: self, posedge, negedge.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 616, in update()
+> def update(s, *args):  # pragma: no cover
+> ^^^^^^^
+SPYRE error: @seq block cannot use *args or **kwargs.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 623, in update()
+> def update(s, *, a, b):  # pragma: no cover
+> ^^^^^^^
+SPYRE error: @seq block cannot use *args or **kwargs.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 631, in update()
+> def update(self=0):  # pragma: no cover
+>                 ^
+SPYRE error: 'self' in @seq block cannot have a default value.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 639, in update_ff()
+> def update_ff(negedge):  # pragma: no cover
+>               ^^^^^^^
+SPYRE error: @seq block the first argument must be 'self'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 647, in update_ff()
+> def update_ff(s):  # pragma: no cover
+> ^^^^^^^
+SPYRE error: @seq block requires at least one edge argument (posedge=..., negedge=...).
+- Use Module, which provides an implicit clock.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 657, in update_ff()
+> def update_ff(s, a):  # pragma: no cover
+>                  ^
+SPYRE error: @seq block the second argument should be 'posedge' or 'negedge'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 664, in update_ff()
+> def update_ff(s, negedge="in", a=0):  # pragma: no cover
+>                                ^
+SPYRE error: @seq block the third argument should be 'posedge' or 'negedge'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 672, in update_ff()
+> def update_ff(s, posedge):  # pragma: no cover
+>                  ^^^^^^^
+SPYRE error: Argument 'posedge' must be a signal or signal tuple.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 679, in update_ff()
+> def update_ff(s, negedge, posedge):  # pragma: no cover
+>                  ^^^^^^^
+SPYRE error: Argument 'negedge' must be a signal or signal tuple.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 687, in update_ff()
+> def update_ff(s, negedge=["rst"]):  # pragma: no cover
+>                          ^^^^^^^
+SPYRE error: Argument 'negedge' must be a string or tuple of strings.
+- Use negedge="<signal>" or negedge=("<signal1>", "<signal2>").
+
+> File 'comopy/ir/tests/function_parser_test.py', line 695, in update_ff()
+> def update_ff(s, negedge=""):  # pragma: no cover
+>                          ^^
+SPYRE error: Argument 'negedge' cannot be an empty string.
+- Use negedge="<signal>" or negedge=("<signal1>", "<signal2>").
+
+> File 'comopy/ir/tests/function_parser_test.py', line 703, in update_ff()
+> def update_ff(s, posedge=0):  # pragma: no cover
+>                          ^
+SPYRE error: Argument 'posedge' must be a string or tuple of strings.
+- Use posedge="<signal>" or posedge=("<signal1>", "<signal2>").
+
+> File 'comopy/ir/tests/function_parser_test.py', line 717, in update_ff()
+> def update_ff(s, posedge="clk"):  # pragma: no cover
+>                          ^^^^^
+SPYRE error: Signal 'clk' is already an automatic edge.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 730, in update_ff()
+> def update_ff(s, negedge="rst_n"):  # pragma: no cover
+>                          ^^^^^^^
+SPYRE error: Signal 'rst_n' is already an automatic edge.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 738, in update_ff()
+> def update_ff(s, negedge=(), posedge=()):  # pragma: no cover
+>                                      ^^
+SPYRE error: Argument 'posedge' cannot be an empty tuple.
+- Use posedge="<signal>" or posedge=("<signal1>", "<signal2>").
+
+> File 'comopy/ir/tests/function_parser_test.py', line 750, in update_ff()
+> def update_ff(s, negedge=("clk", 0)):  # pragma: no cover
+>                                  ^
+SPYRE error: Argument 'negedge' must be a string or tuple of strings.
+- Use negedge="<signal>" or negedge=("<signal1>", "<signal2>").
+
+> File 'comopy/ir/tests/function_parser_test.py', line 762, in update_ff()
+> def update_ff(s, posedge=(("clk",), "rst")):  # pragma: no cover
+>                           ^^^^^^^^
+SPYRE error: Argument 'posedge' must be a string or tuple of strings.
+- Use posedge="<signal>" or posedge=("<signal1>", "<signal2>").
+
+> File 'comopy/ir/tests/function_parser_test.py', line 779, in update_ff()
+>     s, posedge=("clk", "clk2"), negedge="rst_n"
+>                 ^^^^^
+SPYRE error: Signal 'clk' is already an automatic edge.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 794, in update_ff()
+> def update_ff(s, posedge=("clk1", "clk2", "clk1")):  # pragma: no cover
+>                                           ^^^^^^
+SPYRE error: Signal 'clk1' appears multiple times in posedge tuple.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 802, in update_ff()
+> def update_ff(s, posedge="clk"):  # pragma: no cover
+>                          ^^^^^
+SPYRE error: Signal 'clk' not found in module UndefSignalEdge.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 813, in update_ff()
+> def update_ff(s, negedge=("clk", "rst")):  # pragma: no cover
+>                                  ^^^^^
+SPYRE error: Signal 'rst' not found in module UndefSignalTupleEdge.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 825, in update_ff()
+> def update_ff(s, posedge="clk"):  # pragma: no cover
+>                          ^^^^^
+SPYRE error: In module NotSignalEdge, 'clk' is not a signal.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 837, in update_ff()
+> def update_ff(s, posedge="clk"):  # pragma: no cover
+>                          ^^^^^
+SPYRE error: Clock/reset signal 'clk' must be a 1-bit input port.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 850, in update_ff()
+> def update_ff(s, negedge=("clk", "rst")):  # pragma: no cover
+>                                  ^^^^^
+SPYRE error: Clock/reset signal 'rst' must be a 1-bit input port.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 862, in update_ff()
+> def update_ff(s, posedge="clk"):  # pragma: no cover
+>                          ^^^^^
+SPYRE error: Clock/reset signal 'clk' must be a 1-bit input port.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 873, in update()
+>     def nested():  # pragma: no cover
+>     ^^^^^^^
+SPYRE error: Nested functions are not supported in behavioral blocks.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 882, in update()
+>     class Inner:  # pragma: no coverG
+>     ^^^^^^^
+SPYRE error: Nested classes are not supported in behavioral blocks.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 899, in update_ff()
+>     s.out = s.in1
+>     ^^^^^^^^^^^^^
+SPYRE error: Wrong assignment in @seq test_FunctionParser_Assign_errors.<locals>.SeqAssign.update_ff().
+- Use <<= (non-blocking assignment) in @seq block.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 912, in update()
+>     s.out = s.in1
+>     ^^^^^^^^^^^^^
+SPYRE error: Wrong assignment in @comb test_FunctionParser_Assign_errors.<locals>.CombAssign.update().
+- Use /= (blocking assignment) in @comb block.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 926, in update_ff()
+>     s.in1 += s.in2
+>     ^^^^^^^^^^^^^^
+SPYRE error: Wrong assignment in @seq test_FunctionParser_AugAssign_op_errors.<locals>.SeqBadAssign.update_ff().
+- Use <<= (non-blocking assignment) in @seq block.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 938, in update_ff()
+>     s.in1 /= s.in2
+>     ^^^^^^^^^^^^^^
+SPYRE error: Wrong assignment in @seq test_FunctionParser_AugAssign_op_errors.<locals>.SeqBA.update_ff().
+- Use <<= (non-blocking assignment) in @seq block.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 952, in update_ff()
+>     s.out @= s.in1
+>     ^^^^^^^^^^^^^^
+SPYRE error: Wrong assignment in @seq test_FunctionParser_AugAssign_op_errors.<locals>.SeqConnect.update_ff().
+- Use <<= (non-blocking assignment) in @seq block.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 960, in update()
+>     s.in1 += s.in2
+>     ^^^^^^^^^^^^^^
+SPYRE error: Wrong assignment in @comb test_FunctionParser_AugAssign_op_errors.<locals>.CombBadAssign.update().
+- Use /= (blocking assignment) in @comb block.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 968, in update()
+>     s.in1 <<= s.in2
+>     ^^^^^^^^^^^^^^^
+SPYRE error: Wrong assignment in @comb test_FunctionParser_AugAssign_op_errors.<locals>.CombNBA.update().
+- Use /= (blocking assignment) in @comb block.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 981, in update()
+>     s.out @= s.in1
+>     ^^^^^^^^^^^^^^
+SPYRE error: Wrong assignment in @comb test_FunctionParser_AugAssign_op_errors.<locals>.CombConnect.update().
+- Use /= (blocking assignment) in @comb block.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1001, in update()
+>     s.enum /= s.in_
+>     ^^^^^^^^^^^^^^^
+SPYRE error: Enum assignment requires the same enum type.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1022, in update()
+>     s.enum1 /= s.enum2
+>     ^^^^^^^^^^^^^^^^^^
+SPYRE error: Enum assignment requires the same enum type.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1038, in update()
+>     s.out /= s.in_
+>     ^^^^^^^^^^^^^^
+SPYRE error: Parameterized width mismatch in assignment.
+- Both operands must have the same parameterized width.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1052, in update()
+>     s.out /= 256
+>              ^^^
+SPYRE error: 256 (0x100) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1064, in update()
+>     s.out /= -129
+>              ^^^^
+SPYRE error: -129 (-0x81) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1077, in update()
+>     s.out /= s.in1
+>     ^^^^^^^^^^^^^^
+SPYRE error: Width mismatch: Bits4 /= Bits8
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1091, in update_ff()
+>     s.out <<= s.in1
+>     ^^^^^^^^^^^^^^^
+SPYRE error: Width mismatch: Bits4 <<= Bits8
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1104, in update()
+>     s.out /= (-1 ^ ~255) + s.in1
+>     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Width mismatch: Bits4 /= Bits8
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1117, in update()
+>     s.out /= not s.in_
+>     ^^^^^^^^^^^^^^^^^^
+SPYRE error: Width mismatch: Bits8 /= Bits1
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1131, in update()
+>     s.out /= s.in1 and s.in2
+>              ^^^^^^^^^^^^^^^
+SPYRE error: Boolean 'and' requires Bool() conversion.
+- Use Bool() to convert to boolean (Bits1).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1145, in update()
+>     s.out /= cat(s.a, s.b)
+>     ^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Width mismatch: Bits4 /= Bits8
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1159, in update()
+>     cat(s.a, s.b)[:] /= s.in1
+>     ^^^^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Width mismatch: Bits8 /= Bits4
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1175, in update()
+>     s.out /= s.in_**2
+>     ^^^^^
+SPYRE error: Signal 'out' has been driven by @= in build_all().
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1196, in update()
+>     s.out /= s.in_**2
+>     ^^^^^
+SPYRE error: Signal 'out' has been driven by @= in build_all().
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1211, in update_ff()
+>     s.out <<= s.in_**2
+>     ^^^^^
+SPYRE error: Signal 'out' has been driven by @= in build_all().
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1228, in update2()
+>     s.out /= s.in_**2
+>     ^^^^^
+SPYRE error: Signal 'out' has been driven by /= in update1().
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1246, in update_ff()
+>     s.out <<= s.in_**2
+>     ^^^^^
+SPYRE error: Signal 'out' has been driven by /= in update().
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1264, in update_ff2()
+>     s.out <<= s.in_**2
+>     ^^^^^
+SPYRE error: Signal 'out' has been driven by <<= in update_ff1().
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1278, in update_ff()
+>     s.out <<= 0
+>     ^^^^^
+SPYRE error: Signal 'out' has been driven by /= in update().
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1297, in update()
+>     cat(s.out1, s.out2)[:] /= s.in_**2
+>     ^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Signal 'out2' has been driven by @= in build_all().
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1313, in update_ff()
+>     cat(s.out1, s.out2)[:] <<= s.in_**2
+>     ^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Signal 'out1' has been driven by @= in build_all().
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1339, in update()
+>     match 123 & 3:
+>           ^^^^^^^
+SPYRE error: Match subject cannot be a constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1355, in update()
+>     match b4(10) + b4(5):
+>           ^^^^^^^^^^^^^^
+SPYRE error: Match subject cannot be a constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1371, in update()
+>     match CONST_INT + 2:
+>           ^^^^^^^^^^^^^
+SPYRE error: Match subject cannot be a constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1388, in update()
+>     match StateEnum.S1:
+>           ^^^^^^^^^^^^
+SPYRE error: Match subject cannot be an enum constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1408, in update()
+>         case _ as x:
+>              ^^^^^^
+SPYRE error: Variable capture in match patterns is not supported.
+- Add 'case _:' for default case (use 'pass' if empty).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1425, in update()
+>         case 1 as x:
+>              ^^^^^^
+SPYRE error: Variable capture in match patterns is not supported.
+- Add 'case _:' for default case (use 'pass' if empty).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1442, in update()
+>         case b2(0):  # type: ignore
+>              ^^^^^
+SPYRE error: Case pattern must be an integer or a bit pattern string.
+- Add 'case _:' for default case (use 'pass' if empty).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1459, in update()
+>         case False:
+>              ^^^^^
+SPYRE error: Case pattern must be an integer or a bit pattern string.
+- Add 'case _:' for default case (use 'pass' if empty).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1476, in update()
+>         case [1, 2]:  # noqa: E211
+>              ^^^^^^
+SPYRE error: Case pattern must be an integer or a bit pattern string.
+- Add 'case _:' for default case (use 'pass' if empty).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1493, in update()
+>         case {0: 1}:
+>              ^^^^^^
+SPYRE error: Case pattern must be an integer or a bit pattern string.
+- Add 'case _:' for default case (use 'pass' if empty).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1510, in update()
+>         case 0 | 1:
+>              ^^^^^
+SPYRE error: Case pattern must be an integer or a bit pattern string.
+- Add 'case _:' for default case (use 'pass' if empty).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1530, in update()
+>         case StateEnum.S0 if s.enable:
+>                              ^^^^^^^^
+SPYRE error: Guards in match cases are not supported.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1547, in update()
+>         case s.in_:
+>              ^^^^^
+SPYRE error: Case pattern must be a constant of enum 'StateEnum'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1565, in update()
+>         case ValueEnum.V0:
+>              ^^^^^^^^^^^^
+SPYRE error: Case pattern type does not match the subject enum 'StateEnum'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1585, in update()
+>             pass
+>             ^^^^
+SPYRE error: 'pass' indicates an empty default case, but another statement follows.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1600, in update()
+>         case 0:
+>              ^
+SPYRE error: Case pattern must be a constant of enum 'StateEnum'.
+- Add 'case _:' for default case (use 'pass' if empty).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1617, in update()
+>         case "0?":
+>              ^^^^
+SPYRE error: Case pattern must be a constant of enum 'StateEnum'.
+- Add 'case _:' for default case (use 'pass' if empty).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1634, in update()
+>         case b2(0):  # type: ignore
+>              ^^^^^
+SPYRE error: Case pattern must be a constant of enum 'StateEnum'.
+- Add 'case _:' for default case (use 'pass' if empty).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1652, in update()
+>     match s.in_:
+>           ^^^^^
+SPYRE error: Match statement must cover all cases for 2-bit enum 'StateEnum'.
+- Missing 2 patterns.
+- Add 'case _:' for default case (use 'pass' if empty).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1652, in update()
+>     match s.in_:
+>           ^^^^^
+SPYRE error: Match statement must cover all cases for 2-bit enum 'StateEnum'.
+- Missing 2 patterns.
+- Add 'case _:' for default case (use 'pass' if empty).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1670, in update()
+>     match s.in_:
+>           ^^^^^
+SPYRE error: Match statement must cover all cases for 2-bit enum 'StateEnum'.
+- Missing 1 patterns.
+- Add 'case _:' for default case (use 'pass' if empty).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1693, in update()
+>         case 0 if s.enable:
+>                   ^^^^^^^^
+SPYRE error: Guards in match cases are not supported.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1710, in update()
+>         case 4:
+>              ^
+SPYRE error: 4 (0x4) is too wide for 2 bits, valid range: [-2, 3] ([-0x2, 0x3]).
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1729, in update()
+>         case "":
+>              ^^
+SPYRE error: Empty bit pattern.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1746, in update()
+>         case "__":
+>              ^^^^
+SPYRE error: Empty bit pattern.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1763, in update()
+>         case "10X2":
+>              ^^^^^^
+SPYRE error: Invalid bit pattern '10X2'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1779, in update()
+>         case "10 11":
+>              ^^^^^^^
+SPYRE error: Invalid bit pattern '10 11'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1795, in update()
+>         case "10_1z":
+>              ^^^^^^^
+SPYRE error: Invalid bit pattern '10_1z'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1812, in update()
+>         case "10?01":
+>              ^^^^^^^
+SPYRE error: Case pattern width mismatch: expected 4, got 5.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1832, in update()
+>             pass
+>             ^^^^
+SPYRE error: 'pass' indicates an empty default case, but another statement follows.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1853, in update()
+>         case 1:
+>              ^
+SPYRE error: Duplicate pattern 1 in match statement.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1867, in update()
+>     match s.in_:
+>           ^^^^^
+SPYRE error: Match statement must cover all cases for 2-bit value.
+- Missing 1 patterns: 2
+- Add 'case _:' for default case (use 'pass' if empty).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1886, in update()
+>     match s.in_:
+>           ^^^^^
+SPYRE error: Match statement must cover all cases for 2-bit value.
+- Missing 3 patterns: 1, 2, 3
+- Add 'case _:' for default case (use 'pass' if empty).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1901, in update()
+>     match s.in_:
+>           ^^^^^
+SPYRE error: Match statement must cover all cases for 3-bit value.
+- Missing 5 patterns: 1, 3, 5, ...
+- Add 'case _:' for default case (use 'pass' if empty).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1923, in update()
+>         pass
+>         ^^^^
+SPYRE error: For-else is not supported in behavioral blocks.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1931, in update()
+>     for s.i in range(4):
+>         ^^^
+SPYRE error: For loop variable must be a simple identifier.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1947, in update()
+>         for i in range(4):
+>             ^
+SPYRE error: Loop variable 'i' conflicts with an existing symbol.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1956, in update()
+>     for GLOBAL_VAR in range(4):
+>         ^^^^^^^^^^
+SPYRE error: Loop variable 'GLOBAL_VAR' conflicts with an existing symbol.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1965, in update()
+>     for b7 in range(4):
+>         ^^
+SPYRE error: Loop variable 'b7' conflicts with an existing symbol.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1974, in update()
+>     for range in range(4):  # noqa: F823
+>         ^^^^^
+SPYRE error: Loop variable 'range' conflicts with an existing symbol.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1983, in update()
+>     for rep in range(4):  # noqa: F402
+>         ^^^
+SPYRE error: Loop variable 'rep' conflicts with an existing symbol.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 1992, in update()
+>     for i in [0, 1, 2, 3]:
+>              ^^^^^^^^^^^^
+SPYRE error: For loop must iterate over range([lower, ]upper[, step]).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2003, in update()
+>             break
+>             ^^^^^
+SPYRE error: Break statement is not supported in for loops within behavioral blocks.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2014, in update()
+>             continue
+>             ^^^^^^^^
+SPYRE error: Continue statement is not supported in for loops within behavioral blocks.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2030, in update()
+>         s.out /= i.ext(64)
+>                  ^^^^^
+SPYRE error: No attribute 'ext' for integer expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2044, in update()
+>         s.out[i] /= s.in_[31 - i.S]
+>                                ^^^
+SPYRE error: No attribute 'S' for integer expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2058, in update()
+>         s.out[i] /= s.in_[(-i + 31).P]
+>                           ^^^^^^^^^^^
+SPYRE error: No attribute 'P' for integer expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2072, in update()
+>         s.out[i] /= s.in_[i[0]]
+>                           ^
+SPYRE error: Integer expressions do not support bit-select operation.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2086, in update()
+>         s.out[i] /= s.in_[(-i)[:5]]
+>                            ^^
+SPYRE error: Integer expressions do not support part-select operation.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2100, in update()
+>         s.out[i] /= s.in_[(-i + 31)[5, -5]]
+>                            ^^^^^^^
+SPYRE error: Integer expressions do not support part-select operation.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2114, in update()
+>         s.out[i] /= s.in_[(i & 3) ** 2]
+>                            ^^^^^
+SPYRE error: Cannot replicate an integer expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2128, in update()
+>         s.out[i] /= s.in_[(i | 3).ext(33)]
+>                           ^^^^^^^^^^^
+SPYRE error: No attribute 'ext' for integer expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2142, in update()
+>         s.out /= cat(s.in_, i + 1)
+>                             ^^^^^
+SPYRE error: Cannot concatenate an integer expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2156, in update()
+>         cat(s.out, i)[:] /= s.in_
+>                    ^
+SPYRE error: Cannot concatenate an integer expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2170, in update()
+>         s.out /= rep(2, s.in_, i + 1)
+>                                ^^^^^
+SPYRE error: Cannot replicate an integer expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2185, in update()
+>     cat(s.out, 1)[:] /= s.in_**4
+>                ^
+SPYRE error: Cannot assign to a constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2197, in update()
+>     s.out /= 256
+>              ^^^
+SPYRE error: 256 (0x100) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2209, in update()
+>     s.out /= -129
+>              ^^^^
+SPYRE error: -129 (-0x81) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2217, in update()
+>     "hello"
+>     ^^^^^^^
+SPYRE error: String constants are only allowed in match patterns.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2229, in update()
+>     s.out /= "hello"
+>              ^^^^^^^
+SPYRE error: String constants are only allowed in match patterns.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2242, in update()
+>     s.out /= s.in_ + "hello"
+>                      ^^^^^^^
+SPYRE error: String constants are only allowed in match patterns.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2254, in update()
+>     s.out /= 3.14
+>              ^^^^
+SPYRE error: Unsupported constant type 'float' in behavioral blocks.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2266, in update()
+>     s.out /= None
+>              ^^^^
+SPYRE error: Unsupported constant type 'NoneType' in behavioral blocks.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2281, in update()
+>     cat(s.out, TRUE)[:] /= s.in_**4
+>                ^^^^
+SPYRE error: Cannot assign to Bits constant 'TRUE'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2293, in update()
+>     s.out /= undefined
+>              ^^^^^^^^^
+SPYRE error: Undefined symbol 'undefined'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2312, in update()
+>     cat(s.out, CONST_INT)[:] /= s.in_**4
+>                ^^^^^^^^^
+SPYRE error: Cannot assign to integer constant 'CONST_INT'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2325, in update()
+>     cat(s.out, CONST_BITS)[:] /= s.in_**4
+>                ^^^^^^^^^^
+SPYRE error: Cannot assign to Bits constant 'CONST_BITS'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2339, in update()
+>     s.out /= CONST_INT.ext(64)
+>              ^^^^^^^^^^^^^
+SPYRE error: No attribute 'ext' for integer expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2351, in update()
+>     s.out /= 31 - CONST_INT.S
+>                   ^^^^^^^^^^^
+SPYRE error: No attribute 'S' for integer expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2363, in update()
+>     s.out /= (-CONST_INT + 31).P
+>              ^^^^^^^^^^^^^^^^^^^
+SPYRE error: No attribute 'P' for integer expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2375, in update()
+>     s.out /= CONST_INT[0]
+>              ^^^^^^^^^
+SPYRE error: Integer expressions do not support bit-select operation.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2387, in update()
+>     s.out /= (-CONST_INT)[:5]
+>               ^^^^^^^^^^
+SPYRE error: Integer expressions do not support part-select operation.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2399, in update()
+>     s.out /= (-CONST_INT + 31)[5, -5]
+>               ^^^^^^^^^^^^^^^
+SPYRE error: Integer expressions do not support part-select operation.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2411, in update()
+>     s.out /= (CONST_INT & 3) ** 2
+>               ^^^^^^^^^^^^^
+SPYRE error: Cannot replicate an integer expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2423, in update()
+>     s.out /= (CONST_INT | 3).ext(33)
+>              ^^^^^^^^^^^^^^^^^^^
+SPYRE error: No attribute 'ext' for integer expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2436, in update()
+>     s.out /= cat(s.in_, CONST_INT + 1)
+>                         ^^^^^^^^^^^^^
+SPYRE error: Cannot concatenate an integer expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2449, in update()
+>     cat(s.out, CONST_INT)[:] /= s.in_
+>                ^^^^^^^^^
+SPYRE error: Cannot assign to integer constant 'CONST_INT'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2462, in update()
+>     s.out /= rep(2, s.in_, CONST_INT + 1)
+>                            ^^^^^^^^^^^^^
+SPYRE error: Cannot replicate an integer expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2482, in update()
+>     s.missing /= s.in1
+>     ^^^^^^^^^
+SPYRE error: Attribute 'missing' not found in module NoAttr.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2497, in update()
+>     s.PARAM /= 0
+>     ^^^^^^^
+SPYRE error: Cannot assign to module parameter 'PARAM'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2509, in update()
+>     s.PARAM /= 0
+>     ^^^^^^^
+SPYRE error: Cannot assign to local parameter 'PARAM'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2523, in update()
+>     s.out /= s.num
+>              ^^^^^
+SPYRE error: Type of attribute 'num' is not supported.
+- Use LocalParam() or ModuleParam() for parameters.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2537, in update()
+>     s.out /= s.PARAM.S
+>              ^^^^^^^^^
+SPYRE error: No attribute 'S' for integer expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2550, in update()
+>     s.out /= Enum.D
+>              ^^^^^^
+SPYRE error: Member 'D' not found in enum 'Enum'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2563, in update()
+>     s.tmp.S /= s.in_**2
+>     ^^^^^^^
+SPYRE error: Cannot assign to property 'S'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2578, in update()
+>     cat(s.out, s.tmp.S)[:] /= s.in_**4
+>                ^^^^^^^
+SPYRE error: Cannot assign to property 'S'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2595, in update()
+>     s.x.S /= 0xFF
+>     ^^^^^
+SPYRE error: Cannot assign to property 'S'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2610, in update()
+>     cat(s.out, s.tmp.ext(8))[:] /= s.in_**4
+>                ^^^^^^^^^
+SPYRE error: Cannot assign to result of method ext().
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2627, in update()
+>     cat(s.x.ext(9), s.out)[:] /= 0x1FF
+>         ^^^^^^^
+SPYRE error: Cannot assign to result of method ext().
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2644, in update()
+>     s.out /= s.x.c
+>              ^^^^^
+SPYRE error: Field 'c' not found in structure 'PS'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2661, in update()
+>     s.out /= s.x.c
+>              ^^^^^
+SPYRE error: Field 'c' not found in structure 'PS'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2674, in update()
+>     s.out /= s.in_.data_bits
+>              ^^^^^^^^^^^^^^^
+SPYRE error: Cannot access attribute 'data_bits'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2687, in update()
+>     s.out.data /= s.in_
+>     ^^^^^^^^^^
+SPYRE error: Cannot access attribute 'data'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2700, in update()
+>     s.out /= s.logic.data_bits
+>              ^^^^^^^^^^^^^^^^^
+SPYRE error: Cannot access attribute 'data_bits'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2720, in update()
+>     s.result /= s.sub
+>                 ^^^^^
+SPYRE error: Cannot use a submodule directly as operand.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2732, in update()
+>     s.in_ /= 0xAB
+>     ^^^^^
+SPYRE error: Cannot assign to input port 'in_'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2748, in update()
+>     s.in_.a /= 0xA
+>     ^^^^^
+SPYRE error: Cannot assign to input port 'in_'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2772, in update()
+>     s.sub.missing /= s.in1
+>     ^^^^^^^^^^^^^
+SPYRE error: Attribute 'missing' not found in submodule 'sub'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2786, in update()
+>     s.out /= s.sub.is_module
+>              ^^^^^^^^^^^^^^^
+SPYRE error: Attribute 'is_module' in submodule 'sub' is not a port.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2800, in update()
+>     s.out /= s.sub.tmp
+>              ^^^^^^^^^
+SPYRE error: Attribute 'tmp' in submodule 'sub' is not a port.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2812, in build_all()
+>     s.out @= s.sub.out
+>              ^^^^^^^^^
+SPYRE error: Cannot access connected submodule port 'sub.out'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2829, in update()
+>     s.sub.in_ /= s.in1
+>     ^^^^^^^^^
+SPYRE error: Cannot access connected submodule port 'sub.in_'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2843, in update()
+>     s.out /= s.sub.in_
+>              ^^^^^^^^^
+SPYRE error: Cannot read submodule input port 'sub.in_'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2857, in update()
+>     s.sub.out /= s.in1
+>     ^^^^^^^^^
+SPYRE error: Cannot assign to submodule output port 'sub.out'.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2871, in update()
+>     s.in_.S
+>     ^^^^^^^
+SPYRE error: Signed value only allowed in comparison or shift expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2881, in build_all()
+>     s.out @= s.in_.S
+>              ^^^^^^^
+SPYRE error: Signed value only allowed in comparison or shift expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2894, in update()
+>     s.out /= s.in_.S
+>              ^^^^^^^
+SPYRE error: Signed value only allowed in comparison or shift expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2907, in update()
+>     s.out /= s.in_.S.S
+>              ^^^^^^^
+SPYRE error: Signed value only allowed in comparison or shift expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2919, in update()
+>     s.out /= s.in_.S.AO
+>              ^^^^^^^
+SPYRE error: Signed value only allowed in comparison or shift expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2933, in update()
+>     s.out /= s.in_[s.sel.S]
+>                    ^^^^^^^
+SPYRE error: Signed value only allowed in comparison or shift expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2946, in update()
+>     s.out /= s.in_[b3(0).S : 4]
+>                    ^^^^^^^
+SPYRE error: Signed value only allowed in comparison or shift expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2960, in update()
+>     s.out /= s.in_[s.sel.S, 4]
+>                    ^^^^^^^
+SPYRE error: Signed value only allowed in comparison or shift expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2973, in update()
+>     s.out /= s.in_[7, b3(-4).S]
+>                       ^^^^^^^^
+SPYRE error: Signed value only allowed in comparison or shift expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2983, in build_all()
+>     s.out @= ~s.in_.S
+>               ^^^^^^^
+SPYRE error: Signed value only allowed in comparison or shift expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 2994, in build_all()
+>     s.out @= s.in1.S + s.in2
+>              ^^^^^^^
+SPYRE error: Signed value only allowed in comparison or shift expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3008, in update()
+>     s.out /= Bool(s.in1.S and s.in2)
+>                   ^^^^^^^
+SPYRE error: Signed value only allowed in comparison or shift expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3023, in update()
+>     s.out /= s.in1.S if s.sel else s.in2
+>              ^^^^^^^
+SPYRE error: Signed value only allowed in comparison or shift expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3036, in update()
+>     s.out /= Bool(s.in_.S)
+>                   ^^^^^^^
+SPYRE error: Signed value only allowed in comparison or shift expressions.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3051, in update()
+>     s.mem /= s.in_
+>     ^^^^^
+SPYRE error: Unpacked arrays cannot be used without indexing.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3066, in update()
+>     cat(s.out, s.mem)[:] /= s.in_**2
+>                ^^^^^
+SPYRE error: Unpacked arrays cannot be used without indexing.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3079, in update()
+>     s.mem
+>     ^^^^^
+SPYRE error: Unpacked arrays cannot be used without indexing.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3093, in update()
+>     s.out /= s.mem
+>              ^^^^^
+SPYRE error: Unpacked arrays cannot be used without indexing.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3107, in update()
+>     s.out /= s.mem.nbits
+>              ^^^^^
+SPYRE error: Unpacked arrays cannot be used without indexing.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3121, in update()
+>     s.out /= s.in_[s.mem]
+>                    ^^^^^
+SPYRE error: Unpacked arrays cannot be used without indexing.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3135, in update()
+>     s.out /= s.in_[s.mem : 4]
+>                    ^^^^^
+SPYRE error: Unpacked arrays cannot be used without indexing.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3149, in update()
+>     s.out /= s.in_[s.mem, 4]
+>                    ^^^^^
+SPYRE error: Unpacked arrays cannot be used without indexing.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3163, in update()
+>     s.out /= s.in_[7, s.mem]
+>                       ^^^^^
+SPYRE error: Unpacked arrays cannot be used without indexing.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3176, in update()
+>     s.out /= ~s.mem
+>               ^^^^^
+SPYRE error: Unpacked arrays cannot be used without indexing.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3190, in update()
+>     s.out /= s.mem1 + s.mem2
+>              ^^^^^^
+SPYRE error: Unpacked arrays cannot be used without indexing.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3204, in update()
+>     s.out /= Bool(s.mem1 and s.mem2)
+>                   ^^^^^^
+SPYRE error: Unpacked arrays cannot be used without indexing.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3219, in update()
+>     s.out /= s.mem1 if s.sel else s.mem2
+>              ^^^^^^
+SPYRE error: Unpacked arrays cannot be used without indexing.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3232, in update()
+>     s.out /= Bool(s.mem)
+>                   ^^^^^
+SPYRE error: Unpacked arrays cannot be used without indexing.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3248, in update()
+>     cat(s.out1, s.out2)[0] /= s.in_[0]
+>                         ^
+SPYRE error: Concatenation only supports complete assignment using [:].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3262, in update()
+>     cat(s.out1, s.out2)[:7] /= s.in_
+>                         ^^
+SPYRE error: Concatenation only supports complete assignment using [:].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3275, in update()
+>     cat(s.out1, s.out2)[::1] /= s.in_
+>                         ^^^
+SPYRE error: Concatenation only supports complete assignment using [:].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3288, in update()
+>     cat(s.out1, s.out2)[0:] /= s.in_
+>                         ^^
+SPYRE error: Concatenation only supports complete assignment using [:].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3302, in update()
+>     cat(s.out1, s.out2)[4, 4] /= s.in_
+>                         ^^^^
+SPYRE error: Concatenation only supports complete assignment using [:].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3317, in build_all()
+>     s.st[:] @= s.in_
+>     ^^^^
+SPYRE error: Assigning to packed structure does not support part-select operation.
+- Assign to individual fields instead.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3337, in build_all()
+>     s.st.x[:] @= s.in_[:8]
+>     ^^^^^^
+SPYRE error: Assigning to packed structure does not support part-select operation.
+- Assign to individual fields instead.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3354, in update()
+>     s.out /= s.mem[4:8]
+>                    ^^^
+SPYRE error: Array does not support part-select operation.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3369, in update()
+>     s.out /= s.mem[s.start, 4]
+>                    ^^^^^^^^^^
+SPYRE error: Array does not support part-select operation.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3382, in update()
+>     s.out /= s.mem[16]
+>                    ^^
+SPYRE error: Index 16 is out of range [0, 15].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3395, in update()
+>     s.out /= s.mem[-1]
+>                    ^^
+SPYRE error: Index -1 is out of range [0, 15].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3408, in update()
+>     s.out /= s.mem[b8(16)]
+>                    ^^^^^^
+SPYRE error: Index 16 is out of range [0, 15].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3421, in update()
+>     s.out /= s.mem[b4(3) + b4(5)]
+>                    ^^^^^^^^^^^^^
+SPYRE error: Index 8 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3435, in update()
+>     s.out /= s.mem[s.idx]
+>                    ^^^^^
+SPYRE error: Index width 5 is too wide for range [0, 15].
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3450, in update()
+>     s.out /= s.mem[cat(s.idx1, s.idx2)]  # 4-bit index
+>                    ^^^^^^^^^^^^^^^^^^^
+SPYRE error: Index width 4 is too wide for range [0, 5].
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3464, in update()
+>     s.out /= 0xFF[3]
+>              ^^^^
+SPYRE error: Value does not support bit-select operation.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3476, in update()
+>     s.out /= 0xFF[4:7]
+>              ^^^^
+SPYRE error: Value does not support part-select operation.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3488, in update()
+>     s.out /= 0xFF[4, 4]
+>              ^^^^
+SPYRE error: Value does not support part-select operation.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3501, in update()
+>     s.out /= s.in_[0]
+>              ^^^^^
+SPYRE error: Value does not support bit-select operation.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3514, in update()
+>     s.out[:] /= s.in_
+>     ^^^^^
+SPYRE error: Value does not support part-select operation.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3527, in update()
+>     s.out /= s.scalar[0, 1]
+>              ^^^^^^^^
+SPYRE error: Value does not support part-select operation.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3539, in update()
+>     s.out /= b8(0xFF)[3]
+>              ^^^^^^^^
+SPYRE error: Value does not support bit-select operation.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3551, in update()
+>     s.out /= (b8(0xFF) & 0xAB)[0:4]
+>               ^^^^^^^^^^^^^^^
+SPYRE error: Value does not support part-select operation.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3564, in update()
+>     s.out /= (~s.vec)[0, 4]
+>               ^^^^^^
+SPYRE error: Value does not support part-select operation.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3577, in update()
+>     s.out /= s.in_.AO[0]
+>              ^^^^^^^^
+SPYRE error: Value does not support bit-select operation.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3591, in update()
+>     s.out /= cat(s.in1, s.in2)[2:6]
+>              ^^^^^^^^^^^^^^^^^
+SPYRE error: Value does not support part-select operation.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3604, in update()
+>     s.out /= rep(2, s.in_, s.in_[:2])[2, 4]
+>              ^^^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Value does not support part-select operation.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3619, in update()
+>     s.out1[::2] /= s.in1
+>            ^^^
+SPYRE error: Part-select does not support slice step.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3634, in update()
+>     s.out[:4] /= -1
+>           ^^
+SPYRE error: Cannot assign to part-select of a parameterized width value.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3648, in update()
+>     s.out /= s.in1[s.sel :]
+>                    ^^^^^
+SPYRE error: Lower bound must be an integer or Bits constant.
+- Use indexed part-select [start, +|-width] for variable bounds.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3661, in update()
+>     s.out /= s.in_[-1:9]
+>                    ^^
+SPYRE error: Lower bound -1 is out of range of [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3674, in update()
+>     s.out /= s.in_[4 - 5 : 8]
+>                    ^^^^^
+SPYRE error: Lower bound -1 is out of range of [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3688, in update()
+>     s.out /= s.in1[: s.sel]
+>                      ^^^^^
+SPYRE error: Upper bound must be an integer or Bits constant.
+- Use indexed part-select [start, +|-width] for variable bounds.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3701, in update()
+>     s.out /= s.in_[0:9]
+>                      ^
+SPYRE error: Upper bound 9 is out of range of [1, 8].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3714, in update()
+>     s.out /= s.in_[0:0]
+>                      ^
+SPYRE error: Upper bound 0 is out of range of [1, 8].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3727, in update()
+>     s.out /= s.in_[0 : 8 + 1]
+>                        ^^^^^
+SPYRE error: Upper bound 9 is out of range of [1, 8].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3740, in update()
+>     s.out /= s.in_[5:5]
+>                      ^
+SPYRE error: Upper bound must be greater than lower bound.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3753, in update()
+>     s.out /= s.in_[5:4]
+>                      ^
+SPYRE error: Upper bound must be greater than lower bound.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3768, in update()
+>     s.out /= s.in_[(4,)]
+>                    ^^^^
+SPYRE error: Indexed part-select requires a tuple of (start, width[, ASC|DESC]).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3781, in update()
+>     s.out /= s.in_[4, 4, 1, True]
+>                    ^^^^^^^^^^^^^
+SPYRE error: Indexed part-select requires a tuple of (start, width[, ASC|DESC]).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3796, in update()
+>     s.out /= s.in_[4, 4, 1]
+>                          ^
+SPYRE error: Part-select direction must be a Bits1 constant (ASC|DESC).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3809, in update()
+>     s.out /= s.in_[4, 4, b8(1)]
+>                          ^^^^^
+SPYRE error: Part-select direction must be a Bits1 constant (ASC|DESC).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3819, in build_all()
+>     s.out @= s.in_[4, 4, TRUE | TRUE]  # valid in assembling
+>                          ^^^^^^^^^^^
+SPYRE error: Part-select direction must be a Bits1 constant (ASC|DESC).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3832, in update()
+>     s.out /= s.in_[4, -b8(4), DESC]
+>                       ^^^^^^
+SPYRE error: For descending part-select, use negative integer width or explicit DESC direction.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3845, in update()
+>     s.out /= s.in_[4, -(b8(4) - b8(8)), DESC]
+>                       ^^^^^^^^^^^^^^^^
+SPYRE error: For descending part-select, use negative integer width or explicit DESC direction.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3860, in update()
+>     s.out[0, 4] /= 1
+>           ^^^^
+SPYRE error: Cannot assign to part-select of a parameterized width value.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3873, in update()
+>     s.out /= s.in_[4, -4, DESC]
+>                       ^^
+SPYRE error: Descending part-select width must be a positive constant expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3886, in update()
+>     s.out /= s.in_[4, 4 - 8, DESC]
+>                       ^^^^^
+SPYRE error: Descending part-select width must be a positive constant expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3901, in update()
+>     s.out /= s.in_[8, -4]
+>                    ^
+SPYRE error: Start index 8 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3914, in update()
+>     s.out /= s.in_[7 + 1, -4]
+>                    ^^^^^
+SPYRE error: Start index 8 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3927, in update()
+>     s.out /= s.in_[b8(8), 4]
+>                    ^^^^^
+SPYRE error: Start index 8 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3941, in update()
+>     s.out /= s.in_[s.idx, 4]
+>                    ^^^^^
+SPYRE error: Start index width 4 is too wide for range [0, 7].
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3956, in update()
+>     s.out /= s.in_[cat(s.idx1, s.idx2), -4]
+>                    ^^^^^^^^^^^^^^^^^^^
+SPYRE error: Start index width 4 is too wide for range [0, 4].
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3972, in update()
+>     s.out /= s.in_[0, s.width]
+>                       ^^^^^^^
+SPYRE error: Part-select width must be a constant expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3986, in update()
+>     s.out /= s.in_[2, s.width - 3, DESC]
+>                       ^^^^^^^^^^^
+SPYRE error: Part-select width must be a constant expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 3999, in update()
+>     s.out /= s.in_[2, -4]
+>                       ^^
+SPYRE error: Part-select [2 -: 4] lower bound -1 exceeds 8-bit vector.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4012, in update()
+>     s.out /= s.in_[2, b3(4), DESC]
+>                       ^^^^^
+SPYRE error: Part-select [2 -: 4] lower bound -1 exceeds 8-bit vector.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4025, in update()
+>     s.out /= s.in_[6, 2 + 1]
+>                       ^^^^^
+SPYRE error: Part-select [6 +: 3] upper bound 8 exceeds 8-bit vector.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4038, in update()
+>     s.out /= s.in_[6, b3(2) + b3(1)]
+>                       ^^^^^^^^^^^^^
+SPYRE error: Part-select [6 +: 3] upper bound 8 exceeds 8-bit vector.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4055, in update()
+>     s.out[4] /= 1
+>           ^
+SPYRE error: Cannot assign to bit-select of a parameterized width value.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4068, in update()
+>     s.out /= s.in_[8]
+>                    ^
+SPYRE error: Index 8 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4081, in update()
+>     s.out /= s.in_[7 + 1]
+>                    ^^^^^
+SPYRE error: Index 8 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4093, in update()
+>     s.out /= s.in_[7 - 8]
+>                    ^^^^^
+SPYRE error: Index -1 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4106, in update()
+>     s.out /= s.in_[b8(8)]
+>                    ^^^^^
+SPYRE error: Index 8 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4119, in update()
+>     s.out /= s.in_[b4(3) + b4(2)]
+>                    ^^^^^^^^^^^^^
+SPYRE error: Index 5 is out of range [0, 3].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4133, in update()
+>     s.out /= s.in_[s.idx]
+>                    ^^^^^
+SPYRE error: Index width 4 is too wide for range [0, 7].
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4148, in update()
+>     s.out /= s.in_[cat(s.idx1, s.idx2)]
+>                    ^^^^^^^^^^^^^^^^^^^
+SPYRE error: Index width 4 is too wide for range [0, 4].
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4164, in update()
+>     s.out /= s.in_[TRUE**8]
+>                    ^^^^^^^
+SPYRE error: Index 255 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4177, in update()
+>     s.out /= s.in_[(b8(0x0F) | b8(0xF0)).AO ** 4]
+>                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Index 15 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4191, in update()
+>     s.out /= s.in_[~b8(7)]
+>                    ^^^^^^
+SPYRE error: Index 248 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4203, in update()
+>     s.out /= s.in_[b8(1) + (not b8(1))]
+>                    ^^^^^^^^^^^^^^^^^^^
+SPYRE error: Width mismatch: Bits8 + Bits1
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4215, in update()
+>     s.out /= s.in_[-b8(1)]
+>                    ^^^^^^
+SPYRE error: Index 255 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4229, in update()
+>     s.out /= s.in_[b8(8) | b8(3) & (b8(2) ^ b8(1))]
+>                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Index 11 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4241, in update()
+>     s.out /= s.in_[b8(8) + b8(3) - (+b8(2) + b8(1))]
+>                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Index 8 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4253, in update()
+>     s.out /= s.in_[b4(1) ** 2]
+>                    ^^^^^^^^^^
+SPYRE error: Index 17 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4265, in update()
+>     s.out /= s.in_[b4(1) << (b8(2) + 1)]
+>                    ^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Index 8 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4278, in update()
+>     s.out /= s.in_[Bool(b8(1) and b8(2) and b8(3) or b8(4)) ** 8]
+>                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Index 255 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4291, in update()
+>     s.out /= s.in_[b8(8) + 2 if 5 > 3 else b8(2)]
+>                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Index 10 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4305, in update()
+>         (b8(1) != b8(2)) ** 4 << (b4(0xA) > (b4(5) + b4(4)))
+>         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Index 14 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4320, in update()
+>     s.out /= s.in_[b4(10).ext(8)]
+>                    ^^^^^^^^^^^^^
+SPYRE error: Index 10 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4332, in update()
+>     s.out /= s.in_[b2(3).S.ext(4)]
+>                    ^^^^^^^^^^^^^^
+SPYRE error: Index 15 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4344, in update()
+>     s.out /= s.in_[cat(b2(1), b2(3), b2(3))]
+>                    ^^^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Index 31 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4356, in update()
+>     s.out /= s.in_[rep(2, b2(0), b2(1))]
+>                    ^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Index 17 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4371, in update()
+>     cat(s.out, ~s.out)[:] /= s.in_**4
+>                ^^^^^^
+SPYRE error: Cannot assign to a unary expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4388, in update()
+>     s.out /= ~s.enum
+>               ^^^^^^
+SPYRE error: Enum value cannot be used in a unary expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4400, in update()
+>     s.out /= ~256
+>              ^^^^
+SPYRE error: -257 (-0x101) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4412, in update()
+>     s.out /= -129
+>              ^^^^
+SPYRE error: -129 (-0x81) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4425, in update()
+>     s.out /= s.in_ ^ ~(255 + 1)
+>                      ^^^^^^^^^^
+SPYRE error: -257 (-0x101) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4438, in update()
+>     s.out /= -((-255) - 1) & s.in_
+>              ^^^^^^^^^^^^^
+SPYRE error: 256 (0x100) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4453, in update()
+>     cat(s.out, b8(0) | b8(1))[:] /= s.in_**4
+>                ^^^^^^^^^^^^^
+SPYRE error: Cannot assign to a binary expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4466, in update()
+>     s.out /= s.in1 @ s.in1
+>              ^^^^^^^^^^^^^
+SPYRE error: Operator '@' is not supported.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4479, in update()
+>     s.out /= s.in1 | 256
+>                      ^^^
+SPYRE error: 256 (0x100) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4492, in update()
+>     s.out /= -129 ^ s.in1
+>              ^^^^
+SPYRE error: -129 (-0x81) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4505, in update()
+>     s.out /= s.in1 | ((256 & -1) + 1)
+>                       ^^^^^^^^^^^^^^
+SPYRE error: 257 (0x101) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4517, in update()
+>     s.out /= -1 + -128
+>              ^^^^^^^^^
+SPYRE error: -129 (-0x81) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4530, in update()
+>     s.out /= (255 & -1) + 1
+>              ^^^^^^^^^^^^^^
+SPYRE error: 256 (0x100) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4544, in update()
+>     s.out /= s.in1 & s.in2
+>              ^^^^^^^^^^^^^
+SPYRE error: Width mismatch: Bits8 & Bits4
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4559, in build_all()
+>     s.out @= s.in1 & s.VALUE
+>              ^^^^^^^^^^^^^^^
+SPYRE error: Parameterized width mismatch in binary operation.
+- Both operands must have the same parameterized width.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4571, in build_all()
+>     s.out @= b8(0xFF) & s.VALUE
+>              ^^^^^^^^^^^^^^^^^^
+SPYRE error: Parameterized width mismatch in binary operation.
+- Both operands must have the same parameterized width.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4589, in update()
+>     s.out /= s.in1 & s.VALUE1 & s.VALUE2
+>              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Parameterized width mismatch in binary operation.
+- Both operands must have the same parameterized width.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4611, in update()
+>     s.out /= s.enum & b8(0xFF)
+>              ^^^^^^^^^^^^^^^^^
+SPYRE error: Enum value cannot be used in a binary expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4628, in update()
+>     s.out /= 1 + s.enum
+>              ^^^^^^^^^^
+SPYRE error: Enum value cannot be used in a binary expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4646, in update()
+>     s.out /= s.enum1 ^ s.enum2
+>              ^^^^^^^^^^^^^^^^^
+SPYRE error: Enum value cannot be used in a binary expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4661, in update()
+>     cat(s.out, b8(0) ** 1)[:] /= s.in_**4
+>                ^^^^^^^^^^
+SPYRE error: Cannot assign to a binary expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4674, in update()
+>     s.out /= 0xF**4
+>              ^^^
+SPYRE error: Cannot replicate an integer constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4689, in update()
+>     s.out /= s.in_**2
+>              ^^^^^
+SPYRE error: Cannot replicate a value with parameterized width.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4706, in update()
+>     s.out /= s.enum**4
+>              ^^^^^^
+SPYRE error: Cannot replicate an enum value.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4719, in update()
+>     s.out /= s.in_ ** b8(2)
+>                       ^^^^^
+SPYRE error: Replication count must be an integer constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4733, in update()
+>     s.out /= s.in_**s.count
+>                     ^^^^^^^
+SPYRE error: Replication count must be an integer constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4747, in update()
+>     s.out /= s.in_ ** (s.count + 1)
+>                        ^^^^^^^^^^^
+SPYRE error: Replication count must be an integer constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4760, in update()
+>     s.out /= s.in_ ** (b8(2) + 4)
+>                        ^^^^^^^^^
+SPYRE error: Replication count must be an integer constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4773, in update()
+>     s.out /= s.in_**-1
+>                     ^^
+SPYRE error: Replication count must be non-negative.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4786, in update()
+>     s.out /= s.in_ ** (4 - 5)
+>                        ^^^^^
+SPYRE error: Replication count must be non-negative.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4801, in update()
+>     cat(s.out, b8(0) << 4)[:] /= s.in_**4
+>                ^^^^^^^^^^
+SPYRE error: Cannot assign to a binary expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4813, in update()
+>     s.out /= (4 + 6) << (4 + 1)  # 0xA << 5
+>              ^^^^^^^^^^^^^^^^^^
+SPYRE error: 320 (0x140) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4825, in update()
+>     s.out /= 1 << b8(4)
+>                   ^^^^^
+SPYRE error: Integer shift supports only integer constant as shift amount.
+- Use Bits constant with explicit width for variable shift amount.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4838, in update()
+>     s.out /= s.in_.S << 2
+>              ^^^^^^^
+SPYRE error: Signed value supports only right shift operation.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4856, in update()
+>     s.out /= s.enum << 1
+>              ^^^^^^
+SPYRE error: Enum value cannot be used in a shift expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4871, in update()
+>     s.out /= s.in_ << 8
+>                       ^
+SPYRE error: Shift amount 8 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4884, in update()
+>     s.out /= s.in_ >> 10
+>                       ^^
+SPYRE error: Shift amount 10 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4897, in update()
+>     s.out /= s.in_ << (7 + 1)
+>                        ^^^^^
+SPYRE error: Shift amount 8 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4909, in update()
+>     s.out /= s.in_ >> (3 - 5)
+>                        ^^^^^
+SPYRE error: Shift amount -2 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4922, in update()
+>     s.out /= s.in_ << b4(8)
+>                       ^^^^^
+SPYRE error: Shift amount 8 is out of range [0, 7].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4935, in update()
+>     s.out /= s.in_ >> (b4(3) + b4(2))
+>                        ^^^^^^^^^^^^^
+SPYRE error: Shift amount 5 is out of range [0, 3].
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4949, in update()
+>     s.out /= s.in_ << s.shamt
+>                       ^^^^^^^
+SPYRE error: Shift amount width 4 is too wide for range [0, 7].
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4964, in update()
+>     s.out /= s.in_ >> cat(s.amt1, s.amt2)
+>                       ^^^^^^^^^^^^^^^^^^^
+SPYRE error: Shift amount width 4 is too wide for range [0, 4].
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4982, in update()
+>     s.out /= s.in_ << s.enum
+>                       ^^^^^^
+SPYRE error: Enum value cannot be used as shift amount.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 4997, in build_all()
+>     s.out @= s.VALUE << s.in1
+>              ^^^^^^^^^^^^^^^^
+SPYRE error: Parameterized width mismatch in shift operation.
+- Both operands must have the same parameterized width.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5013, in build_all()
+>     s.out @= s.in2 << s.in1
+>              ^^^^^^^^^^^^^^
+SPYRE error: Parameterized width mismatch in shift operation.
+- Both operands must have the same parameterized width.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5025, in build_all()
+>     s.out @= b8(0x55) << s.AMT
+>              ^^^^^^^^^^^^^^^^^
+SPYRE error: Parameterized width mismatch in shift operation.
+- Both operands must have the same parameterized width.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5040, in update()
+>     cat(s.out, b8(0) or b8(1))[:] /= s.in_**4
+>                ^^^^^^^^^^^^^^
+SPYRE error: Cannot assign to a boolean expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5057, in update()
+>     s.out /= s.enum and b8(0xFF)
+>              ^^^^^^^^^^^^^^^^^^^
+SPYRE error: Enum value cannot be used in a boolean expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5071, in update()
+>     s.out /= s.in1 and s.in2
+>              ^^^^^^^^^^^^^^^
+SPYRE error: Boolean 'and' requires Bool() conversion.
+- Use Bool() to convert to boolean (Bits1).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5085, in update()
+>     s.out /= Bool(~(s.a or s.b))
+>                     ^^^^^^^^^^
+SPYRE error: Boolean 'or' requires Bool() conversion.
+- Use Bool() to convert to boolean (Bits1).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5100, in update()
+>     s.out /= Bool(s.a | (s.b and s.c))
+>                          ^^^^^^^^^^^
+SPYRE error: Boolean 'and' requires Bool() conversion.
+- Use Bool() to convert to boolean (Bits1).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5115, in update()
+>     s.out /= Bool(s.a or ~(s.b and s.c))
+>                            ^^^^^^^^^^^
+SPYRE error: Boolean 'and' requires Bool() conversion.
+- Use Bool() to convert to boolean (Bits1).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5130, in update()
+>     s.out /= Bool(s.a or (1 + (s.b and s.c)))
+>                                ^^^^^^^^^^^
+SPYRE error: Boolean 'and' requires Bool() conversion.
+- Use Bool() to convert to boolean (Bits1).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5144, in update()
+>     s.out /= s.vector or s.scalar
+>              ^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Boolean 'or' requires Bool() conversion.
+- Use Bool() to convert to boolean (Bits1).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5157, in update()
+>     s.out /= b8(1) and s.scalar
+>              ^^^^^^^^^^^^^^^^^^
+SPYRE error: Boolean 'and' requires Bool() conversion.
+- Use Bool() to convert to boolean (Bits1).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5170, in update()
+>     s.out /= 5 or s.scalar
+>              ^^^^^^^^^^^^^
+SPYRE error: Boolean 'or' requires Bool() conversion.
+- Use Bool() to convert to boolean (Bits1).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5185, in update()
+>     cat(s.out, s.in_[0] if s.in_ != 0 else FALSE)[:] /= s.in_**2
+>                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Cannot assign to a conditional expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5198, in update()
+>     s.out /= 42 if s.in_ > 100 else 24
+>              ^^^^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Cannot infer width for integer constants in a conditional expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5212, in update()
+>     s.out /= s.in1 if s.sel else 256
+>                                  ^^^
+SPYRE error: 256 (0x100) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5226, in update()
+>     s.out /= -129 if s.sel else s.in1
+>              ^^^^
+SPYRE error: -129 (-0x81) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5240, in update()
+>     s.out /= s.in1 if s.sel else (256 & -1) + 1
+>                                  ^^^^^^^^^^^^^^
+SPYRE error: 257 (0x101) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5255, in update()
+>     s.out /= s.in1 if s.sel else s.in2
+>              ^^^^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Width mismatch: <cond> ? Bits8 : Bits4
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5276, in update()
+>     s.out /= s.enum if s.sel else 0
+>                                   ^
+SPYRE error: Cannot convert integer constant to enum.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5295, in update()
+>     s.out /= 0 if s.sel else s.enum
+>              ^
+SPYRE error: Cannot convert integer constant to enum.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5314, in update()
+>     s.out /= s.enum if s.sel else b8(0xFF)
+>              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Enum type mismatch in conditional expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5337, in update()
+>     s.out /= s.enum1 if s.sel else s.enum2
+>              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Enum type mismatch in conditional expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5352, in build_all()
+>     s.out @= s.in1 if s.in1 else s.VALUE
+>              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Parameterized width mismatch in conditional expression.
+- Both operands must have the same parameterized width.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5365, in build_all()
+>     s.out @= b8(0xFF) if s.in1 else s.VALUE
+>              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Parameterized width mismatch in conditional expression.
+- Both operands must have the same parameterized width.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5383, in update()
+>     s.out /= s.VALUE1 if s.in1 else s.VALUE2
+>              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Parameterized width mismatch in conditional expression.
+- Both operands must have the same parameterized width.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5401, in update()
+>     cat(s.out, s.in_ == b4(0))[:] /= s.in_**2
+>                ^^^^^^^^^^^^^^
+SPYRE error: Cannot assign to a comparison expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5416, in update()
+>     s.out /= s.in1 < s.in2 < s.in3
+>              ^^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Only single comparison (a OP b) is supported.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5429, in update()
+>     s.out /= s.in1 is s.in1
+>              ^^^^^^^^^^^^^^
+SPYRE error: Operator 'is' is not supported.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5443, in update()
+>     s.out /= s.in1.S < s.in2
+>                        ^^^^^
+SPYRE error: Signed comparison requires both operands to be signed.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5457, in update()
+>     s.out /= s.in1 < s.in2.S
+>              ^^^^^
+SPYRE error: Signed comparison requires both operands to be signed.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5470, in update()
+>     s.out /= s.in1 == 256
+>                       ^^^
+SPYRE error: 256 (0x100) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5483, in update()
+>     s.out /= -129 < s.in1
+>              ^^^^
+SPYRE error: -129 (-0x81) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5496, in update()
+>     s.out /= s.in1 != ((256 & -1) + 1)
+>                        ^^^^^^^^^^^^^^
+SPYRE error: 257 (0x101) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5510, in update()
+>     s.out /= s.in1 >= s.in2
+>              ^^^^^^^^^^^^^^
+SPYRE error: Width mismatch: Bits8 >= Bits4
+- Use .ext(width), .S.ext(width), or slice [:width] to match widths.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5530, in update()
+>     s.out /= 1 < s.enum
+>              ^
+SPYRE error: Cannot convert integer constant to enum.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5548, in update()
+>     s.out /= s.enum > 1
+>                       ^
+SPYRE error: Cannot convert integer constant to enum.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5566, in update()
+>     s.out /= s.enum != b8(0xFF)
+>              ^^^^^^^^^^^^^^^^^^
+SPYRE error: Enum type mismatch in comparison expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5588, in update()
+>     s.out /= s.enum1 == s.enum2
+>              ^^^^^^^^^^^^^^^^^^
+SPYRE error: Enum type mismatch in comparison expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5606, in update()
+>     s.out /= s.enum1 > s.enum2
+>              ^^^^^^^^^^^^^^^^^
+SPYRE error: Only '==' and '!=' comparisons are supported for enum values.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5621, in build_all()
+>     s.out @= s.in1 > s.VALUE
+>              ^^^^^^^^^^^^^^^
+SPYRE error: Parameterized width mismatch in comparison operation.
+- Both operands must have the same parameterized width.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5633, in build_all()
+>     s.out @= b8(0xFF) != s.VALUE
+>              ^^^^^^^^^^^^^^^^^^^
+SPYRE error: Parameterized width mismatch in comparison operation.
+- Both operands must have the same parameterized width.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5651, in update()
+>     s.out /= s.VALUE1 <= s.VALUE2
+>              ^^^^^^^^^^^^^^^^^^^^
+SPYRE error: Parameterized width mismatch in comparison operation.
+- Both operands must have the same parameterized width.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5669, in update()
+>     cat(s.out, b8(0))[:] /= s.in_**4
+>                ^^
+SPYRE error: Cannot assign to a Bits constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5677, in update()
+>     Bits(8, 0)
+>     ^^^^
+SPYRE error: Use b<N>() for Bits constants, such as b2(0b01) or b8(0xFF).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5685, in update()
+>     b8()
+>     ^^
+SPYRE error: b8() requires exactly one argument, got 0.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5693, in update()
+>     b8(1, 2)
+>     ^^
+SPYRE error: b8() requires exactly one argument, got 2.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5706, in update()
+>     s.out /= b8(s.in_ + 1)
+>                 ^^^^^^^^^
+SPYRE error: b8() argument must be an integer constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5714, in update()
+>     b8(256)
+>        ^^^
+SPYRE error: 256 (0x100) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5722, in update()
+>     b8(-128 - 1)
+>        ^^^^^^^^
+SPYRE error: -129 (-0x81) is too wide for 8 bits, valid range: [-128, 255] ([-0x80, 0xff]).
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5737, in update()
+>     s.out /= s.in_.ext()
+>              ^^^^^^^^^^^
+SPYRE error: ext() requires exactly one argument, got 0.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5750, in update()
+>     s.out /= s.in_.ext(16, 32)
+>              ^^^^^^^^^^^^^^^^^
+SPYRE error: ext() requires exactly one argument, got 2.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5764, in update()
+>     s.out /= s.in_.ext(s.width)
+>                        ^^^^^^^
+SPYRE error: ext() argument must be an integer constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5779, in update()
+>     s.out /= s.in_.ext(16)
+>              ^^^^^^^^^^^^^
+SPYRE error: Cannot extend a value with parameterized width.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5792, in update()
+>     s.out /= s.in_.ext(b8(16))
+>                        ^^^^^^
+SPYRE error: ext() argument must be an integer constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5806, in update()
+>     s.out /= (s.in1 + s.in2).ext(4)
+>                                  ^
+SPYRE error: ext() argument must be greater than the current width 4.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5821, in update()
+>     cat(s.out, Bool(1))[:] /= s.in_**4
+>                ^^^^^^^
+SPYRE error: Cannot assign to a Bool() expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5835, in update()
+>     s.out /= Bool(s.in1, s.in2)
+>              ^^^^^^^^^^^^^^^^^^
+SPYRE error: Bool() requires exactly one argument, got 2.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5850, in build_all()
+>     s.out @= Bool(s.in_)
+>                   ^^^^^
+SPYRE error: Enum value cannot be converted to a boolean value.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5865, in update()
+>     s.out /= cat(s.in_)
+>              ^^^^^^^^^^
+SPYRE error: cat() requires at least two arguments, got 1.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5878, in update()
+>     s.out /= cat(s.in_, 0xF)
+>                         ^^^
+SPYRE error: Cannot concatenate an integer constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5891, in update()
+>     s.out /= cat(s.in_, 0xA | 0xF)
+>                         ^^^^^^^^^
+SPYRE error: Cannot concatenate an integer constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5906, in update()
+>     s.out /= cat(s.in_, b4(0xF))
+>                  ^^^^^
+SPYRE error: Cannot concatenate an operand with parameterized width.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5923, in update()
+>     s.out /= cat(s.in_, b4(0xF))
+>                  ^^^^^
+SPYRE error: Cannot concatenate an enum value.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5938, in update()
+>     rep(2, s.out)[:] /= s.in_
+>     ^^^^^^^^^^^^^
+SPYRE error: Cannot assign to a rep() expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5951, in update()
+>     s.out /= rep(2)
+>              ^^^^^^
+SPYRE error: rep() requires at least two arguments, got 1.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5964, in update()
+>     s.out /= rep(b8(2), s.in_)
+>                  ^^^^^
+SPYRE error: rep() count argument must be an integer constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5978, in update()
+>     s.out /= rep(s.count, s.in_)
+>                  ^^^^^^^
+SPYRE error: rep() count argument must be an integer constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 5992, in update()
+>     s.out /= rep(s.count + 1, s.in_)
+>                  ^^^^^^^^^^^
+SPYRE error: rep() count argument must be an integer constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6005, in update()
+>     s.out /= rep(b8(2) + 4, s.in_)
+>                  ^^^^^^^^^
+SPYRE error: rep() count argument must be an integer constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6018, in update()
+>     s.out /= rep(-1, s.in_)
+>                  ^^
+SPYRE error: rep() count argument must be non-negative.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6031, in update()
+>     s.out /= rep(1 - 2, s.in_)
+>                  ^^^^^
+SPYRE error: rep() count argument must be non-negative.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6044, in update()
+>     s.out /= rep(2, s.in_, 0xF)
+>                            ^^^
+SPYRE error: Cannot replicate an integer constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6057, in update()
+>     s.out /= rep(2, s.in_, 0xA | 0xF)
+>                            ^^^^^^^^^
+SPYRE error: Cannot replicate an integer constant.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6072, in update()
+>     s.out /= rep(2, s.in_, b4(0xF))
+>                     ^^^^^
+SPYRE error: Cannot replicate an operand with parameterized width.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6089, in update()
+>     s.out /= rep(2, s.in_, b4(0xF))
+>                     ^^^^^
+SPYRE error: Cannot replicate an enum value.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6104, in update()
+>     range(0, 10)[:] /= s.in_
+>     ^^^^^^^^^^^^
+SPYRE error: range() can only be used in a for loop.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6112, in update()
+>     range(10)
+>     ^^^^^^^^^
+SPYRE error: range() can only be used in a for loop.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6124, in update()
+>     s.out /= range(0, 10)
+>              ^^^^^^^^^^^^
+SPYRE error: range() can only be used in a for loop.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6137, in update()
+>     s.out /= range(0, 10) + 1
+>              ^^^^^^^^^^^^
+SPYRE error: range() can only be used in a for loop.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6149, in update()
+>     for i in range():
+>              ^^^^^^^
+SPYRE error: range() requires 1 to 3 arguments, got 0.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6162, in update()
+>     for i in range(0, 10, 1, 2):
+>              ^^^^^^^^^^^^^^^^^^
+SPYRE error: range() requires 1 to 3 arguments, got 4.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6175, in update()
+>     for i in range(-1, 10):
+>                    ^^
+SPYRE error: range() lower bound must be non-negative.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6188, in update()
+>     for i in range(-1):
+>                    ^^
+SPYRE error: range() count must be positive.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6201, in update()
+>     for i in range(0):
+>                    ^
+SPYRE error: range() count must be positive.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6214, in update()
+>     for i in range(0, 0):
+>                       ^
+SPYRE error: range() upper bound must be greater than lower bound.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6227, in update()
+>     for i in range(10, 9):
+>                        ^
+SPYRE error: range() upper bound must be greater than lower bound.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6240, in update()
+>     for i in range(10, 10):
+>                        ^^
+SPYRE error: range() upper bound must be greater than lower bound.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6253, in update()
+>     for i in range(0, 10, -1):
+>                           ^^
+SPYRE error: range() step must be positive.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6266, in update()
+>     for i in range(0, 10, 0):
+>                           ^
+SPYRE error: range() step must be positive.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6282, in update()
+>     for i in range(s.in_, 10):
+>                    ^^^^^
+SPYRE error: range() lower bound must be an integer constant expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6296, in update()
+>     for i in range(b8(0), 10):
+>                    ^^^^^
+SPYRE error: range() lower bound must be an integer constant expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6310, in update()
+>     for i in range(0, s.in_):
+>                       ^^^^^
+SPYRE error: range() upper bound must be an integer constant expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6324, in update()
+>     for i in range(0, b8(10)):
+>                       ^^^^^^
+SPYRE error: range() upper bound must be an integer constant expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6338, in update()
+>     for i in range(0, 10, s.in_):
+>                           ^^^^^
+SPYRE error: range() step must be an integer constant expression.
+
+> File 'comopy/ir/tests/function_parser_test.py', line 6352, in update()
+>     for i in range(0, 10, b8(1)):
+>                           ^^^^^
+SPYRE error: range() step must be an integer constant expression.
+
+==== ObjectParser ====
+
+> File 'comopy/ir/tests/object_parser_test.py', line 280, in build_all()
+>     s.sub = Sub(b8(0xAA), s.out)
+SPYRE error: Bits constant or expression is not supported as a signal.
+
+> File 'comopy/ir/tests/object_parser_test.py', line 290, in build_all()
+>     s.sub = Sub(b8(0xAA) + 1, s.out)
+SPYRE error: Bits constant or expression is not supported as a signal.
+
+> File 'comopy/ir/tests/object_parser_test.py', line 301, in build_all()
+>     s.sub = Sub(s.in1 & s.in2, s.out)
+SPYRE error: Bits constant or expression is not supported as a signal.
+
+> File 'comopy/ir/tests/object_parser_test.py', line 311, in build_all()
+>     s.sub = Sub(s.in1.ext(8), s.out)
+SPYRE error: Bits constant or expression is not supported as a signal.
+
+> File 'comopy/ir/tests/object_parser_test.py', line 337, in build_all()
+>     s.sub = Sub(s.out, out_sub.in_)
+SPYRE error: Circuit object out_sub.in_ is not accessible from current module.
+
+> File 'comopy/ir/tests/object_parser_test.py', line 347, in build_all()
+>     s.sub = Sub(out_sub_same_name.out, s.out)
+SPYRE error: Circuit object top.out is not accessible from current module.
+
+> File 'comopy/ir/tests/object_parser_test.py', line 358, in build_all()
+>     s.sub = Sub(s.in1, s.in2)
+SPYRE error: Cannot assign to input port 'in2'.
+
+> File 'comopy/ir/tests/object_parser_test.py', line 379, in build_all()
+>     s.sub2 = Sub(s.sub1.tmp, s.out)
+SPYRE error: Circuit object sub1.tmp is not a port.
+
+> File 'comopy/ir/tests/object_parser_test.py', line 391, in build_all()
+>     s.sub2 = Sub(s.sub1.in_)
+SPYRE error: Cannot read submodule input port sub1.in_.
+
+> File 'comopy/ir/tests/object_parser_test.py', line 411, in build_all()
+>     s.sub = Sub(s.in_[b8(0) :], s.out)
+SPYRE error: Lower bound must be an integer constant.
+
+> File 'comopy/ir/tests/object_parser_test.py', line 422, in build_all()
+>     s.sub = Sub(s.in_[s.idx :], s.out)
+SPYRE error: Lower bound must be an integer constant.
+
+> File 'comopy/ir/tests/object_parser_test.py', line 432, in build_all()
+>     s.sub = Sub(s.in_, s.out[: b8(8)])
+SPYRE error: Upper bound must be an integer constant.
+
+> File 'comopy/ir/tests/object_parser_test.py', line 443, in build_all()
+>     s.sub = Sub(s.in_, s.out[: s.idx + b8(8)])
+SPYRE error: Upper bound must be an integer constant.
+
+> File 'comopy/ir/tests/object_parser_test.py', line 462, in build_all()
+>     s.sub = Sub(s.in_[b8(0), 8], s.out)
+SPYRE error: Part-select base must be an integer constant.
+
+> File 'comopy/ir/tests/object_parser_test.py', line 473, in build_all()
+>     s.sub = Sub(s.in_[s.idx, 8], s.out)
+SPYRE error: Part-select base must be an integer constant.
+
+> File 'comopy/ir/tests/object_parser_test.py', line 483, in build_all()
+>     s.sub = Sub(s.in_, s.out[0, b8(8)])
+SPYRE error: Part-select width must be an integer constant.
+
+> File 'comopy/ir/tests/object_parser_test.py', line 494, in build_all()
+>     s.sub = Sub(s.in_, s.out[0, s.idx + b8(8)])
+SPYRE error: Part-select width must be an integer constant.
+
+> File 'comopy/ir/tests/object_parser_test.py', line 513, in build_all()
+>     s.sub = Sub(s.in_[b8(0)], s.out[0])
+SPYRE error: Index must be an integer constant.
+
+> File 'comopy/ir/tests/object_parser_test.py', line 524, in build_all()
+>     s.sub = Sub(s.in_[s.idx], s.out[0])
+SPYRE error: Index must be an integer constant.
+
+> File 'comopy/ir/tests/object_parser_test.py', line 535, in build_all()
+>     s.sub = Sub(s.in_[0], s.out[s.idx + 1])
+SPYRE error: Index must be an integer constant.

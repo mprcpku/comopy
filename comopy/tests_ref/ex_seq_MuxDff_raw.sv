@@ -1,17 +1,19 @@
+`timescale 1ns / 1ps
+
 module MuxDff_raw(
-  input  wire clk,
-              L,
-              r_in,
-              q_in,
-  output wire Q
+  input  clk,
+         L,
+         r_in,
+         q_in,
+  output Q
 );
 
   // Variables for output ports
-  logic __Q_bits;
+  logic __Q;
 
-  // @seq update_q():
+  // @seq update_q()
   always @(posedge clk)
-    __Q_bits <= L ? r_in : q_in;
+    __Q <= L ? r_in : q_in;
 
-  assign Q = __Q_bits;
+  assign Q = __Q;
 endmodule

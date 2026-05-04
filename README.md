@@ -1,5 +1,5 @@
 ComoPy: Co-modeling Tools for Hardware Generation with Python
-================================================================
+=============================================================
 
 ComoPy (Co-modeling tools in Python) is a Python-based Hardware Generation, Simulation, and Debugging Framework (HGSDF) that enables hardware development with the same ease and flexibility as software development.
 
@@ -7,8 +7,7 @@ ComoPy (Co-modeling tools in Python) is a Python-based Hardware Generation, Simu
 
 ### Prerequisites
 
-- Python 3.13 (recommended — prebuilt CIRCT wheels on PyPI target Python 3.13)
-- Python 3.10+ is supported; on 3.10/3.11/3.12 you may need to build CIRCT from source
+- Python 3.10+
 - pip (Python package installer)
 
 ### Install Dependencies
@@ -16,14 +15,33 @@ ComoPy (Co-modeling tools in Python) is a Python-based Hardware Generation, Simu
 To set up the development environment, install the required dependencies:
 
 ```bash
-# Install core dependencies
+# Install core dependencies.
 pip install -e .
 
-# Install development dependencies (for testing)
+# Install dependencies for cocotb extension.
+pip install -e ".[cocotb]"
+
+# Install development dependencies (for testing).
 pip install -e ".[dev]"
 ```
 
-### Set Up Pre-commit Hooks
+Verilator is required for VSimulator and checkpoint.
+This has been tested with Verilator 5.040.
+
+```bash
+# Verify the installation.
+verilator --version
+```
+
+Icarus Verilog is used for testing the cocotb extension but is not a runtime dependency.
+This has been tested with iverilog v13_0.
+
+```bash
+# Verify the installation.
+iverilog -v
+```
+
+### Install Pre-commit Hooks
 
 If you plan to contribute to the project, install pre-commit hooks to automatically check code quality before commits:
 
@@ -56,4 +74,5 @@ pytest -v
 pytest comopy/tests/test_specific.py
 ```
 
-The tests are configured via `pytest.ini` in the project root.
+The `conftest.py` provides a `comopy_path` fixture for test paths.
+For complex directory structures, configure additional paths in `pytest.ini`.

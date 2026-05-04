@@ -2,7 +2,7 @@
 #
 
 import comopy.testcases.ex_HDLBits_features as ex
-from comopy.hdl import Input, IOStruct, Output
+from comopy.spyre import Input, IOStruct, Output
 from comopy.testcases.base_test_case import BaseTestCase
 
 

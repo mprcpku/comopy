@@ -1,12 +1,15 @@
+`timescale 1ns / 1ps
+
 module Vectorrev1(
-  input  wire [7:0] in_,
-  output wire [7:0] out
+  input  [7:0] in_,
+  output [7:0] out
 );
 
   // Variables for output ports
-  logic [7:0] __out_bits;
+  logic [7:0] __out;
 
-  assign __out_bits = {in_[0], in_[1], in_[2], in_[3], in_[4], in_[5], in_[6], in_[7]};
+  // @build connect()
+  assign __out = {in_[0], in_[1], in_[2], in_[3], in_[4], in_[5], in_[6], in_[7]};
 
-  assign out = __out_bits;
+  assign out = __out;
 endmodule

@@ -13,7 +13,7 @@ from .structure_pass_test import print_StructurePass_errors
 # Paths
 _tests_out = "comopy/tests_out"
 _tests_ref = "comopy/tests_ref"
-_msg_file = "hdl_syntax_errors.txt"
+_msg_file = "sr_syntax_errors.txt"
 
 
 def diff_files(file1, file2):
@@ -37,7 +37,7 @@ def _normalize_path(line):
     return line
 
 
-def test_HDLSyntaxError_messages(project_path):
+def test_SRSyntaxError_messages(project_path):
     out_file = f"{project_path}/{_tests_out}/{_msg_file}"
     ref_file = f"{project_path}/{_tests_ref}/{_msg_file}"
 

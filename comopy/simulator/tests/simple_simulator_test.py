@@ -29,7 +29,7 @@ def test_SimpleSimulator_eval_ordered():
             s.out /= ~s.sum
 
     top = Ordered()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     assert top.simulator is None
     assert not top.simulating
@@ -74,7 +74,7 @@ def test_SimpleSimulator_eval_seq():
             s.out <<= ~s.sum
 
     top = Sequential()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     assert top.simulator is None
     assert not top.simulating

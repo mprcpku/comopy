@@ -1,6 +1,6 @@
 # ComoPy: Co-modeling tools for hardware generation with Python
 #
-# Copyright (C) 2024-2025 Microprocessor R&D Center (MPRC), Peking University
+# Copyright (C) 2024-2026 Microprocessor R&D Center (MPRC), Peking University
 # SPDX-License-Identifier: MIT
 #
 # Author: Chun Yang
@@ -14,7 +14,7 @@ import inspect
 import os
 import re
 from types import FunctionType
-from typing import Callable, NamedTuple, Optional
+from typing import Callable, NamedTuple
 
 # Compiled regular expressions
 _re_space = re.compile(r"^( *?)(@|def)")  # Leading spaces before @|def
@@ -27,9 +27,9 @@ class FuncCodeInfo:
     file_path: str
     lineno: int
     code_lines: list[str]
-    ast_root: Optional[ast.Module]
+    ast_root: ast.Module | None
 
-    def __init__(self, func: Callable):
+    def __init__(self, func: Callable) -> None:
         super().__init__()
         assert type(func) is FunctionType
         self.func = func

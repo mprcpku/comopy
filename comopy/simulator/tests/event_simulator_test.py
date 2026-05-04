@@ -30,7 +30,7 @@ def test_EventSimulator_ordered_comb():
             s.out /= ~s.sum
 
     top = Ordered()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     assert top.simulator is None
     assert not top.simulating
@@ -78,7 +78,7 @@ def test_EventSimulator_unordered_comb():
             s.b /= s.in2 - 1
 
     top = Unordered()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     assert top.simulator is None
     assert not top.simulating
@@ -112,7 +112,7 @@ def test_EventSimulator_ordered_conn():
             s.out @= ~s.sum
 
     top = Ordered()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     assert top.simulator is None
     assert not top.simulating
@@ -157,7 +157,7 @@ def test_EventSimulator_unordered_conn_comb():
             s.b /= s.in2 - 1
 
     top = Unordered()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     assert top.simulator is None
     assert not top.simulating
@@ -191,7 +191,7 @@ def test_EventSimulator_conn_loop():
             s.Qn @= ~(s.Rn & s.Q)
 
     top = DLatchConn()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     assert top.simulator is None
     assert not top.simulating
@@ -260,7 +260,7 @@ def test_EventSimulator_seq_conn():
             s.reg2 <<= s.reg1  # Uses old value of reg1
 
     top = SeqConn()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     sim = EventSimulator(tree_ir)
 
@@ -300,7 +300,7 @@ def test_EventSimulator_seq_comb():
             s.data_out /= s.reg1 << 2
 
     top = CombSeqComb()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     sim = EventSimulator(tree_ir)
 
@@ -351,7 +351,7 @@ def test_EventSimulator_seq_loop():
             s.seq_reg <<= s.input
 
     top = CombLoopWithSeq()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     sim = EventSimulator(tree_ir)
 
@@ -397,7 +397,7 @@ def test_EventSimulator_holding_error():
                 s.reg <<= s.data
 
     top = SimpleFlipFlop()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     sim = EventSimulator(tree_ir)
 
@@ -466,7 +466,7 @@ def test_EventSimulator_seq_inst():
                 s.top_reg <<= s.data_in
 
     top = TopWithSubSeq(name="top")
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     with comopy_context(sim_config=SimulatorConfig.event()):
         SetupSimulator()(tree_ir)
@@ -538,7 +538,7 @@ def test_EventSimulator_submodule_holding_error():
             s.sub = SubFlipFlop(s.in_, s.en, s.out)
 
     top = TopModule(name="top")
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     with comopy_context(sim_config=SimulatorConfig.event()):
         SetupSimulator()(tree_ir)

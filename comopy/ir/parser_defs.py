@@ -1,6 +1,6 @@
 # ComoPy: Co-modeling tools for hardware generation with Python
 #
-# Copyright (C) 2024-2025 Microprocessor R&D Center (MPRC), Peking University
+# Copyright (C) 2024-2026 Microprocessor R&D Center (MPRC), Peking University
 # SPDX-License-Identifier: MIT
 #
 # Author: Chun Yang
@@ -12,8 +12,12 @@ Parser definitions and constants.
 import ast
 from typing import Any, Callable
 
-from comopy.datatypes import Bool
-from comopy.hdl import cat, rep
+from comopy.bitvals import Bool
+from comopy.spyre import cat, rep
+
+# Type scopes
+#
+DEFAULT_TYPE_SCOPE = "global"
 
 # Comment markers
 #
@@ -26,12 +30,19 @@ COMMENT_OUTPUTS = "// Outputs"
 # Automatic variable names
 #
 def auto_module_output(port_name: str) -> str:
-    return f"__{port_name}_bits"
+    return f"__{port_name}"
 
 
-def auto_inst_input(inst_name: str, port_name: str) -> str:
-    # Matches CIRCT's auto-generated instance output port names
-    return f"_{inst_name}_{port_name}"
+def auto_inst_port(inst_name: str, port_name: str) -> str:
+    return f"__{inst_name}__{port_name}"
+
+
+def auto_temp_wire(module_name: str, counter: int) -> str:
+    return f"__{module_name}__T{counter}"
+
+
+def auto_int_localparam(counter: int) -> str:
+    return f"__LP{counter}"
 
 
 # Parser error messages and suggestions
@@ -40,26 +51,27 @@ FIX_BOOL = "Use Bool() to convert to boolean (Bits1)."
 FIX_DEFAULT = "Add 'case _:' for default case (use 'pass' if empty)."
 FIX_INT = "Use b<N>() for Bits constants, such as b2(0b01) or b8(0xFF)."
 FIX_PARAM = "Use LocalParam() or ModuleParam() for parameters."
+FIX_PARAM_WIDTH = "Both operands must have the same parameterized width."
 FIX_WIDTH = (
     "Use .ext(width), .S.ext(width), or slice [:width] to match widths."
 )
 
-# HDL symbols
-HDL_SYMBOLS = {
+# SPYRE symbols
+SPYRE_SYMBOLS = {
     # System functions
     range,
-    # HDL functions
+    # SPYRE functions
     Bool,
     cat,
     rep,
 }
 
-HDL_BITS_REDUCE_PROPERTIES = {"AO", "NZ", "P", "Z"}
-HDL_BITS_PROPERTIES = {"V", "S", "W", "N"} | HDL_BITS_REDUCE_PROPERTIES
-HDL_BITS_METHODS = {"ext"}
+SPYRE_BITS_REDUCE_PROPERTIES = {"AO", "NZ", "P", "Z"}
+SPYRE_BITS_PROPERTIES = {"V", "S", "W", "N"} | SPYRE_BITS_REDUCE_PROPERTIES
+SPYRE_BITS_METHODS = {"ext"}
 
-# HDL constant names
-HDL_CONSTANT_NAMES = {"FALSE", "TRUE", "ASC", "DESC"}
+# SPYRE constant names
+SPYRE_CONSTANT_NAMES = {"FALSE", "TRUE", "ASC", "DESC"}
 
 # AST operator name mapping
 #

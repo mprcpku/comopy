@@ -1,6 +1,6 @@
 # ComoPy: Co-modeling tools for hardware generation with Python
 #
-# Copyright (C) 2024-2025 Microprocessor R&D Center (MPRC), Peking University
+# Copyright (C) 2024-2026 Microprocessor R&D Center (MPRC), Peking University
 # SPDX-License-Identifier: MIT
 #
 # Author: Chun Yang
@@ -14,7 +14,6 @@ from __future__ import annotations
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field
-from typing import Optional
 
 from .ir_config import IRConfig
 from .sim_config import SimulatorConfig
@@ -38,9 +37,9 @@ _current_context: ContextVar[ComopyContext] = ContextVar(
 
 @contextmanager
 def comopy_context(
-    ir_config: Optional[IRConfig] = None,
-    sim_config: Optional[SimulatorConfig] = None,
-    trans_config: Optional[TranslatorConfig] = None,
+    ir_config: IRConfig | None = None,
+    sim_config: SimulatorConfig | None = None,
+    trans_config: TranslatorConfig | None = None,
 ):
     """Create and manage a ComoPy execution context."""
     context = ComopyContext(
@@ -61,6 +60,6 @@ def get_comopy_context() -> ComopyContext:
     return _current_context.get()
 
 
-def set_comopy_context(context: ComopyContext):
+def set_comopy_context(context: ComopyContext) -> None:
     """Set a new ComoPy context as the current context."""
     _current_context.set(context)

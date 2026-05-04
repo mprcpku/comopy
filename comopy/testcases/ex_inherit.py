@@ -1,15 +1,16 @@
 # ComoPy: Co-modeling tools for hardware generation with Python
 #
-# Copyright (C) 2024-2025 Microprocessor R&D Center (MPRC), Peking University
+# Copyright (C) 2024-2026 Microprocessor R&D Center (MPRC), Peking University
 # SPDX-License-Identifier: MIT
 #
 # Author: Chun Yang
 
 """
-Examples demonstrating class inheritance in ComoPy HDL modules.
+Examples demonstrating class inheritance in ComoPy SPYRE modules.
 """
 
-from comopy import Input, Logic, Output, RawModule, build, comb
+from comopy import *
+from comopy.bits import *
 
 
 class CalcInterface(RawModule):

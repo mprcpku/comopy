@@ -1,12 +1,15 @@
+`timescale 1ns / 1ps
+
 module Reduction(
-  input  wire [7:0] in_,
-  output wire       parity
+  input  [7:0] in_,
+  output       parity
 );
 
   // Variables for output ports
-  logic __parity_bits;
+  logic __parity;
 
-  assign __parity_bits = ^in_;
+  // @build build_all()
+  assign __parity = ^in_;
 
-  assign parity = __parity_bits;
+  assign parity = __parity;
 endmodule

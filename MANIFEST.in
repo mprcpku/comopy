@@ -1,0 +1,13 @@
+# Include important documentation files
+include LICENSE
+include README.md
+include CHANGELOG.md
+
+# Include Jinja2 templates
+recursive-include comopy/verilator/templates *.jinja
+
+# Exclude unnecessary files
+global-exclude __pycache__
+global-exclude *.py[cod]
+global-exclude .mypy_cache
+global-exclude .pytest_cache

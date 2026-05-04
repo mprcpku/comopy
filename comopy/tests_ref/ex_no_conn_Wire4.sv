@@ -1,29 +1,31 @@
+`timescale 1ns / 1ps
+
 module Wire4(
-  input  wire a,
-              b,
-              c,
-  output wire w,
-              x,
-              y,
-              z
+  input  a,
+         b,
+         c,
+  output w,
+         x,
+         y,
+         z
 );
 
   // Variables for output ports
-  logic __w_bits;
-  logic __x_bits;
-  logic __y_bits;
-  logic __z_bits;
+  logic __w;
+  logic __x;
+  logic __y;
+  logic __z;
 
-  // @comb update():
+  // @comb update()
   always_comb begin
-    __w_bits = a;
-    __x_bits = b;
-    __y_bits = b;
-    __z_bits = c;
+    __w = a;
+    __x = b;
+    __y = b;
+    __z = c;
   end // always_comb
 
-  assign w = __w_bits;
-  assign x = __x_bits;
-  assign y = __y_bits;
-  assign z = __z_bits;
+  assign w = __w;
+  assign x = __x;
+  assign y = __y;
+  assign z = __z;
 endmodule

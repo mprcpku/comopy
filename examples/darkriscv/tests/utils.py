@@ -1,10 +1,10 @@
 import os
 
-from comopy import HDLStage, IRStage, JobPipeline, RawModule, TranslatorStage
+from comopy import IRStage, JobPipeline, RawModule, SRStage, TranslatorStage
 
 
 def translate_sv(top: RawModule) -> str:
-    pipeline = JobPipeline(HDLStage(), IRStage(), TranslatorStage())
+    pipeline = JobPipeline(SRStage(), IRStage(), TranslatorStage())
     pipeline(top)
     return top.translator.emit()
 
@@ -14,4 +14,3 @@ def write_sv(sv: str, filename: str):
     path = f"{dir}/{filename}"
     with open(path, "w") as f:
         f.write(sv)
-        f.write("\n")

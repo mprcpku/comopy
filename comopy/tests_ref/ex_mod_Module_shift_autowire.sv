@@ -1,48 +1,54 @@
+`timescale 1ns / 1ps
+
 module my_dff(
-  input  wire clk,
-              d,
-  output wire q
+  input  clk,
+         d,
+  output q
 );
 
   // Variables for output ports
-  logic __q_bits;
+  logic __q;
 
-  assign __q_bits = d;
+  // @build build_all()
+  assign __q = d;
 
-  assign q = __q_bits;
+  assign q = __q;
 endmodule
 
 module Module_shift_autowire(
-  input  wire clk,
-              d,
-  output wire q
+  input  clk,
+         d,
+  output q
 );
 
-  wire  _dff1_q;
-  wire  _dff0_q;
   // Variables for output ports
-  logic __q_bits;
+  logic __q;
 
+  // my_dff dff0
   // s.dff0 = my_dff(clk=s.clk, d=s.d)
+  logic __dff0__q;
   my_dff dff0 (
     .clk (clk),
     .d   (d),
-    .q   (_dff0_q)
+    .q   (__dff0__q)
   );
 
+  // my_dff dff1
   // s.dff1 = my_dff(s.clk, s.dff0.q)
+  logic __dff1__q;
   my_dff dff1 (
     .clk (clk),
-    .d   (_dff0_q),
-    .q   (_dff1_q)
+    .d   (__dff0__q),
+    .q   (__dff1__q)
   );
 
+  // my_dff dff2
   // s.dff2 = my_dff(s.clk, s.dff1.q, s.q)
   my_dff dff2 (
     .clk (clk),
-    .d   (_dff1_q),
-    .q   (__q_bits)
+    .d   (__dff1__q),
+    .q   (__q)
   );
 
-  assign q = __q_bits;
+  assign q = __q;
 endmodule

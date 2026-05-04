@@ -1,29 +1,33 @@
+`timescale 1ns / 1ps
+
 module my_dff(
-  input  wire clk,
-              d,
-  output wire q
+  input  clk,
+         d,
+  output q
 );
 
   // Variables for output ports
-  logic __q_bits;
+  logic __q;
 
-  assign __q_bits = d;
+  // @build build_all()
+  assign __q = d;
 
-  assign q = __q_bits;
+  assign q = __q;
 endmodule
 
 module Module_shift(
-  input  wire clk,
-              d,
-  output wire q
+  input  clk,
+         d,
+  output q
 );
 
   // Variables for output ports
-  logic __q_bits;
+  logic __q;
 
   logic a;
   logic b;
 
+  // my_dff dff0
   // s.dff0 = my_dff(s.clk, s.d, s.a)
   my_dff dff0 (
     .clk (clk),
@@ -31,6 +35,7 @@ module Module_shift(
     .q   (a)
   );
 
+  // my_dff dff1
   // s.dff1 = my_dff(s.clk, s.a, s.b)
   my_dff dff1 (
     .clk (clk),
@@ -38,13 +43,14 @@ module Module_shift(
     .q   (b)
   );
 
+  // my_dff dff2
   // s.dff2 = my_dff(s.clk, s.b, s.q)
   my_dff dff2 (
     .clk (clk),
     .d   (b),
-    .q   (__q_bits)
+    .q   (__q)
   );
 
 
-  assign q = __q_bits;
+  assign q = __q;
 endmodule

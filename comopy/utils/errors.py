@@ -1,6 +1,6 @@
 # ComoPy: Co-modeling tools for hardware generation with Python
 #
-# Copyright (C) 2024-2025 Microprocessor R&D Center (MPRC), Peking University
+# Copyright (C) 2024-2026 Microprocessor R&D Center (MPRC), Peking University
 # SPDX-License-Identifier: MIT
 #
 # Author: Chun Yang
@@ -12,7 +12,6 @@ Error exceptions.
 import ast
 import inspect
 import os
-from typing import Optional
 
 from .func_code_info import CodePosition, FuncCodeInfo
 
@@ -25,8 +24,9 @@ def _code_pos_str(
     col_offset: int = 0,
     col_width: int = 0,
 ) -> str:
+    rel_path_str = os.path.relpath(path_str)
     pos = (
-        f"> File '{path_str}', line {lineno}, in {func_name}()\n"
+        f"> File '{rel_path_str}', line {lineno}, in {func_name}()\n"
         f"> {code_line}\n"
     )
     if col_width:
@@ -37,7 +37,7 @@ def _code_pos_str(
 class BitsAssignError(TypeError):
     """Raised for invalid assignments to Bits objects."""
 
-    def __init__(self, nbits: int, message: str):
+    def __init__(self, nbits: int, message: str) -> None:
         assert not message.endswith(".")
         super().__init__(f"Cannot assign to Bits{nbits}: {message}.")
 
@@ -45,7 +45,7 @@ class BitsAssignError(TypeError):
 class BitsWidthError(ValueError):
     """Raised when bit widths mismatch in an operation."""
 
-    def __init__(self, n_lhs: int, n_rhs: int, op_name: str):
+    def __init__(self, n_lhs: int, n_rhs: int, op_name: str) -> None:
         super().__init__(
             f"Width mismatch for {op_name}: "
             f"LHS Bits{n_lhs}, RHS Bits{n_rhs}."
@@ -54,15 +54,15 @@ class BitsWidthError(ValueError):
         )
 
 
-class HDLAssemblyError(Exception):
-    """Raised for errors during HDL object assembly."""
+class SRAssemblyError(Exception):
+    """Raised for errors during SPYRE object assembly."""
 
-    def __init__(self, message: str, pos: str = ""):
+    def __init__(self, message: str, pos: str = "") -> None:
         super().__init__()
         self.message = message
         self.pos = pos
 
-    def attach_frame_info(self, frame: Optional[inspect.FrameInfo]):
+    def attach_frame_info(self, frame: inspect.FrameInfo | None) -> None:
         if not frame:
             return
         assert not self.pos
@@ -72,31 +72,60 @@ class HDLAssemblyError(Exception):
         else:
             code_line = "(code not available)"
         self.pos = _code_pos_str(
-            os.path.relpath(frame.filename),
+            frame.filename,
             frame.lineno,
             frame.function,
             code_line,
         )
 
-    def __str__(self):
-        return f"\n{self.pos}HDL error: {self.message}"
+    def __str__(self) -> str:
+        return f"\n{self.pos}SPYRE error: {self.message}"
 
 
-class HDLSyntaxError(Exception):
+class SRCheckError(Exception):
+    """Raised for errors during module constraint checking."""
+
+    def __init__(self, module_class: str, module_path: str) -> None:
+        super().__init__()
+        self.module_class = module_class
+        self.module_path = module_path
+
+    def __str__(self) -> str:
+        message = (
+            "Constraint check failed for module "
+            f"{self.module_class} at {self.module_path}"
+        )
+        if self.__cause__:
+            message += f": {str(self.__cause__)}"
+        return message
+
+
+class SRSyntaxError(Exception):
     """
-    Raised for syntax errors during HDL-to-IR conversion.
+    Raised for syntax errors during SPYRE-to-IR conversion.
 
     Initially holds the AST node for error location; can be updated with
     precise code position info and re-raised without the node.
     """
 
-    def __init__(self, node: Optional[ast.AST], message: str, pos=""):
-        super().__init__()
-        self.node = node
-        self.message = message
-        self.pos = pos
+    node: ast.AST | None
+    message: str
+    pos: str
 
-    def attach_code_info(self, info: FuncCodeInfo, node: ast.AST):
+    def __init__(
+        self, ast_or_pos: ast.AST | CodePosition | None, message: str
+    ) -> None:
+        super().__init__()
+        if isinstance(ast_or_pos, ast.AST):
+            self.node = ast_or_pos
+        else:
+            self.node = None
+        self.message = message
+        self.pos = ""
+        if isinstance(ast_or_pos, CodePosition):
+            self.attach_code_pos(ast_or_pos)
+
+    def attach_code_info(self, info: FuncCodeInfo, node: ast.AST) -> None:
         assert self.node and not self.pos
         # Ignore type hints for AST
         lineno = info.lineno + node.lineno - 1  # type: ignore
@@ -114,7 +143,7 @@ class HDLSyntaxError(Exception):
         )
         self.node = None
 
-    def attach_code_pos(self, code_pos: CodePosition):
+    def attach_code_pos(self, code_pos: CodePosition) -> None:
         assert not self.node and not self.pos
         assert isinstance(code_pos, CodePosition)
         info = code_pos.func_info
@@ -128,5 +157,5 @@ class HDLSyntaxError(Exception):
             code_line,
         )
 
-    def __str__(self):
-        return f"\n{self.pos}HDL error: {self.message}"
+    def __str__(self) -> str:
+        return f"\n{self.pos}SPYRE error: {self.message}"

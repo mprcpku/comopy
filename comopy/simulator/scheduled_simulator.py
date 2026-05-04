@@ -1,19 +1,19 @@
 # ComoPy: Co-modeling tools for hardware generation with Python
 #
-# Copyright (C) 2024-2025 Microprocessor R&D Center (MPRC), Peking University
+# Copyright (C) 2024-2026 Microprocessor R&D Center (MPRC), Peking University
 # SPDX-License-Identifier: MIT
 #
 # Author: Chun Yang
 
 """
-Simulator that statically schedules all behavioral blocks within an HDL module.
+Simulator that statically schedules behavioral blocks within a SPYRE module.
 """
 
 import graphlib
 from itertools import chain
 from typing import Sequence
 
-import comopy.hdl as HDL
+import comopy.spyre as sr
 
 from .base_simulator import BaseSimulator
 
@@ -30,17 +30,17 @@ class ScheduledSimulator(BaseSimulator):
     without feedback paths or circular dependencies.
     """
 
-    _module_node: HDL.CircuitNode
-    _module: HDL.RawModule
+    _module_node: sr.CircuitNode
+    _module: sr.RawModule
     _evaluated: bool
     _all_edges: set[str]
     _in_port_bits: dict[str, int]  # port name -> saved value
-    _scheduled_blocks: list[HDL.Behavior]
+    _scheduled_blocks: list[sr.Behavior]
 
-    def __init__(self, module_node: HDL.CircuitNode):
-        assert isinstance(module_node, HDL.CircuitNode)
+    def __init__(self, module_node: sr.CircuitNode) -> None:
+        assert isinstance(module_node, sr.CircuitNode)
         assert module_node.is_assembled_module
-        assert isinstance(module_node.obj, HDL.RawModule)
+        assert isinstance(module_node.obj, sr.RawModule)
         self._module_node = module_node
         self._module = module_node.obj
         self._evaluated = False
@@ -51,13 +51,13 @@ class ScheduledSimulator(BaseSimulator):
     def __get_all_edges(self) -> set[str]:
         all_edges = set()
         for block in self._module_node.seq_blocks:
-            assert isinstance(block, HDL.Behavior)
-            assert block.kind == HDL.Behavior.Kind.SEQ_BLOCK
+            assert isinstance(block, sr.Behavior)
+            assert block.kind == sr.Behavior.Kind.SEQ_BLOCK
             all_edges.update(block.edges.pos_edges)
             all_edges.update(block.edges.neg_edges)
         return all_edges
 
-    def __schedule_blocks(self) -> list[HDL.Behavior]:
+    def __schedule_blocks(self) -> list[sr.Behavior]:
         """Statically schedule all behavioral blocks in the module."""
         # Map block IDs to behavioral blocks
         node = self._module_node
@@ -90,7 +90,8 @@ class ScheduledSimulator(BaseSimulator):
         node = self._module_node
         inputs_and_regs = set()
         for port in self._module.all_ports:
-            assert isinstance(port, HDL.Wire) and port.is_port
+            assert port.is_port
+            assert isinstance(port, (sr.Wire, sr.Logic, sr.PackedStruct))
             assert not port.is_inout_port, "UNIMPLEMENTED"
             if port.is_input_port:
                 inputs_and_regs.add(port.name)
@@ -127,10 +128,10 @@ class ScheduledSimulator(BaseSimulator):
         return dep_graph
 
     @property
-    def module(self) -> HDL.RawModule:
+    def module(self) -> sr.RawModule:
         return self._module
 
-    def start(self):
+    def start(self) -> None:
         """Start the simulation."""
         assert self._module_node.is_root
         assert not self._module.simulating
@@ -138,32 +139,31 @@ class ScheduledSimulator(BaseSimulator):
             node.obj.simulating = True
         self._init_all_module_ports()
 
-    def _init_all_module_ports(self):
+    def _init_all_module_ports(self) -> None:
         """Initialize all module ports. Internal use only for start()."""
         from .event_simulator import EventSimulator
 
         assert self._module.simulating
-        assert not self._evaluated, "UNIMPLEMENTED"  # stop -> start
         for inst_block in self._module_node.inst_blocks:
-            assert isinstance(inst_block, HDL.Behavior)
-            assert isinstance(inst_block.inst, HDL.ModuleInst)
+            assert isinstance(inst_block, sr.Behavior)
+            assert isinstance(inst_block.inst, sr.ModuleInst)
             submodule = inst_block.inst.module_obj
-            assert isinstance(submodule, HDL.RawModule)
+            assert isinstance(submodule, sr.RawModule)
             simulator = submodule.simulator
             assert isinstance(simulator, (EventSimulator, ScheduledSimulator))
             simulator._init_all_module_ports()
         self._evaluated = True
         self.__init_ports()
 
-    def __init_ports(self):
-        assert not self._in_port_bits
+    def __init_ports(self) -> None:
         for port in self._module.all_ports:
-            assert isinstance(port, HDL.Wire) and port.is_port
+            assert port.is_port
+            assert isinstance(port, (sr.Wire, sr.Logic, sr.PackedStruct))
             assert not port.is_inout_port, "UNIMPLEMENTED"
             if port.is_input_port:
                 self._in_port_bits[port.name] = port.data_bits.unsigned
 
-    def stop(self):
+    def stop(self) -> None:
         """Stop the simulation."""
         assert self._module_node.is_root
         assert self._module.simulating
@@ -177,7 +177,7 @@ class ScheduledSimulator(BaseSimulator):
 
         # Propagate active inputs through connections first
         for block in self._scheduled_blocks:
-            if block.kind != HDL.Behavior.Kind.CONNECTION:
+            if block.kind != sr.Behavior.Kind.CONNECTION:
                 continue
             if active_inputs & block.deps.reads:
                 if DEBUG_EVAL:
@@ -200,7 +200,7 @@ class ScheduledSimulator(BaseSimulator):
             for block in active_seq_blocks:
                 if DEBUG_EVAL:
                     print(f"  {block.id} : {block.deps}")
-                assert block.kind == HDL.Behavior.Kind.SEQ_BLOCK
+                assert block.kind == sr.Behavior.Kind.SEQ_BLOCK
                 assert callable(block.func)
                 block.func(self._module)
             for inst_block in self._module_node.inst_blocks:
@@ -215,10 +215,10 @@ class ScheduledSimulator(BaseSimulator):
         for block in self._scheduled_blocks:
             if DEBUG_EVAL:
                 print(f"  {block.id} : {block.deps}")
-            if block.kind == HDL.Behavior.Kind.CONNECTION:
+            if block.kind == sr.Behavior.Kind.CONNECTION:
                 assert callable(block.func)
                 block.func()
-            elif block.kind == HDL.Behavior.Kind.MODULE_INST:
+            elif block.kind == sr.Behavior.Kind.MODULE_INST:
                 self.__eval_inst(block)
             else:
                 assert callable(block.func)
@@ -229,29 +229,31 @@ class ScheduledSimulator(BaseSimulator):
         self.__save_ports(self._in_port_bits)
         return set()
 
-    def __save_ports(self, saved_ports: dict[str, int]):
+    def __save_ports(self, saved_ports: dict[str, int]) -> None:
         for name in saved_ports:
             port = getattr(self._module, name, None)
-            assert isinstance(port, HDL.Wire) and port.is_port
+            assert isinstance(port, sr.CircuitObject) and port.is_port
+            assert isinstance(port, (sr.Wire, sr.Logic, sr.PackedStruct))
             saved_ports[name] = port.data_bits.unsigned
 
     def __triggered_ports(self, saved_ports: dict[str, int]) -> set[str]:
         triggered = set()
         for name in saved_ports:
             port = getattr(self._module, name, None)
-            assert isinstance(port, HDL.Wire) and port.is_port
+            assert isinstance(port, sr.CircuitObject) and port.is_port
+            assert isinstance(port, (sr.Wire, sr.Logic, sr.PackedStruct))
             if port.data_bits.unsigned != saved_ports[name]:
                 triggered.add(name)
         return triggered
 
     def __active_seqs(
         self, active_inputs: set[str]
-    ) -> tuple[set[str], list[HDL.Behavior]]:
+    ) -> tuple[set[str], list[sr.Behavior]]:
         active_edges = set()
         active_blocks = {}  # Deduplicate blocks by ID
         for block in self._module_node.seq_blocks:
-            assert isinstance(block, HDL.Behavior)
-            assert block.kind == HDL.Behavior.Kind.SEQ_BLOCK
+            assert isinstance(block, sr.Behavior)
+            assert block.kind == sr.Behavior.Kind.SEQ_BLOCK
 
             for port in block.edges.pos_edges:
                 if port in active_inputs and self._in_port_bits[port] == 0:
@@ -267,29 +269,29 @@ class ScheduledSimulator(BaseSimulator):
 
         return active_edges, list(active_blocks.values())
 
-    def __eval_inst(self, inst_block: HDL.Behavior):
-        assert isinstance(inst_block, HDL.Behavior)
-        assert inst_block.kind == HDL.Behavior.Kind.MODULE_INST
-        assert isinstance(inst_block.inst, HDL.ModuleInst)
+    def __eval_inst(self, inst_block: sr.Behavior) -> None:
+        assert isinstance(inst_block, sr.Behavior)
+        assert inst_block.kind == sr.Behavior.Kind.MODULE_INST
+        assert isinstance(inst_block.inst, sr.ModuleInst)
         submodule = inst_block.inst.module_obj
-        assert isinstance(submodule, HDL.RawModule)
+        assert isinstance(submodule, sr.RawModule)
         submodule.simulator.evaluate()
 
-    def __nba_update(self, active_seq_blocks: Sequence[HDL.Behavior]):
+    def __nba_update(self, active_seq_blocks: Sequence[sr.Behavior]) -> None:
         for block in active_seq_blocks:
-            assert isinstance(block, HDL.Behavior)
-            assert block.kind == HDL.Behavior.Kind.SEQ_BLOCK
+            assert isinstance(block, sr.Behavior)
+            assert block.kind == sr.Behavior.Kind.SEQ_BLOCK
             for name in block.deps.writes:
                 signal = getattr(self._module, name, None)
-                assert isinstance(signal, (HDL.Signal, HDL.SignalArray))
+                assert isinstance(signal, (sr.Signal, sr.SignalArray))
                 signal.flip()
             if DEBUG_EVAL:
                 print(f"  {block.id} : {block.deps} (flipped)")
 
-    def tick(self):
+    def tick(self) -> None:
         """Run one clock cycle."""
         assert self._module_node.is_root
-        if not isinstance(self._module, HDL.Module):
+        if not isinstance(self._module, sr.Module):
             raise RuntimeError("tick() requires a Module with clock")
         self._module.clk /= 0
         self.evaluate()

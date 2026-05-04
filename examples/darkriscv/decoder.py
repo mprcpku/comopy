@@ -2,7 +2,7 @@
 Decoder of DarkRiscv core.
 """
 
-from comopy import Bool, Input, Logic, Output, RawModule, build
+from comopy import Input, Logic, Output, RawModule, build
 
 from .opcodes import *
 

@@ -1,13 +1,16 @@
+`timescale 1ns / 1ps
+
 module Andgate(
-  input  wire a,
-              b,
-  output wire out
+  input  a,
+         b,
+  output out
 );
 
   // Variables for output ports
-  logic __out_bits;
+  logic __out;
 
-  assign __out_bits = a & b;
+  // @build connect()
+  assign __out = a & b;
 
-  assign out = __out_bits;
+  assign out = __out;
 endmodule

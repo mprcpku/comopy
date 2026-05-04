@@ -9,19 +9,15 @@
 import os
 import sys
 
+import comopy
+
 sys.path.append(os.path.join(os.path.dirname(__file__), "../.."))
 
 project = "ComoPy"
-copyright = "2024-2025, Microprocessor R&D Center (MPRC), Peking University"
+copyright = "2024-2026, Microprocessor R&D Center (MPRC), Peking University"
 author = "Chun Yang"
 
-# with open("../../_version.py") as f:
-# 	code = compile(f.read(), "../../_version.py", "exec")
-# loc = {}
-# exec(code, loc)
-
-# version = loc["__version__"]
-version = "0.1.0"
+version = comopy.__version__
 # release = ''
 
 # -- General configuration ---------------------------------------------------

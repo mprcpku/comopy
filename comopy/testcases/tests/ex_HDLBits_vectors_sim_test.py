@@ -3,7 +3,7 @@
 
 import comopy.testcases.ex_HDLBits_conn as ex_conn
 import comopy.testcases.ex_HDLBits_no_conn as ex_comb
-from comopy.hdl import Input, IOStruct, Output
+from comopy.spyre import Input, IOStruct, Output
 from comopy.testcases.base_test_case import BaseTestCase
 
 

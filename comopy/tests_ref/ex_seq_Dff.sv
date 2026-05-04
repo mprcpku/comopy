@@ -1,15 +1,17 @@
+`timescale 1ns / 1ps
+
 module Dff(
-  input  wire clk,
-              d,
-  output wire q
+  input  clk,
+         d,
+  output q
 );
 
   // Variables for output ports
-  logic __q_bits;
+  logic __q;
 
-  // @seq update_ff():
+  // @seq update_ff()
   always @(posedge clk)
-    __q_bits <= d;
+    __q <= d;
 
-  assign q = __q_bits;
+  assign q = __q;
 endmodule

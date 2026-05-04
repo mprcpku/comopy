@@ -1,26 +1,29 @@
+`timescale 1ns / 1ps
+
 module Wire4(
-  input  wire a,
-              b,
-              c,
-  output wire w,
-              x,
-              y,
-              z
+  input  a,
+         b,
+         c,
+  output w,
+         x,
+         y,
+         z
 );
 
   // Variables for output ports
-  logic __w_bits;
-  logic __x_bits;
-  logic __y_bits;
-  logic __z_bits;
+  logic __w;
+  logic __x;
+  logic __y;
+  logic __z;
 
-  assign __w_bits = a;
-  assign __x_bits = b;
-  assign __y_bits = b;
-  assign __z_bits = c;
+  // @build connect()
+  assign __w = a;
+  assign __x = b;
+  assign __y = b;
+  assign __z = c;
 
-  assign w = __w_bits;
-  assign x = __x_bits;
-  assign y = __y_bits;
-  assign z = __z_bits;
+  assign w = __w;
+  assign x = __x;
+  assign y = __y;
+  assign z = __z;
 endmodule

@@ -1,18 +1,18 @@
 # ComoPy: Co-modeling tools for hardware generation with Python
 #
-# Copyright (C) 2024-2025 Microprocessor R&D Center (MPRC), Peking University
+# Copyright (C) 2024-2026 Microprocessor R&D Center (MPRC), Peking University
 # SPDX-License-Identifier: MIT
 #
 # Author: Chun Yang
 
 """
-Setup translators for all HDL modules in a circuit hierarchy.
+Setup translators for all SPYRE modules in a circuit hierarchy.
 """
 
 from pathlib import Path
 
 from comopy.config import get_comopy_context
-from comopy.hdl import CircuitNode, RawModule
+from comopy.spyre import CircuitNode, RawModule
 from comopy.utils import BasePass
 
 from .verilog_translator import VerilogTranslator, get_module_dir

@@ -1,66 +1,71 @@
+`timescale 1ns / 1ps
+
 module my_dff8(
-  input  wire       clk,
-  input  wire [7:0] d,
-  output wire [7:0] q
+  input        clk,
+  input  [7:0] d,
+  output [7:0] q
 );
 
   // Variables for output ports
-  logic [7:0] __q_bits;
+  logic [7:0] __q;
 
-  // @seq update_ff():
+  // @seq update_ff()
   always @(posedge clk)
-    __q_bits <= d;
+    __q <= d;
 
-  assign q = __q_bits;
+  assign q = __q;
 endmodule
 
 module Module_shift8(
-  input  wire       clk,
-  input  wire [7:0] d,
-  input  wire [1:0] sel,
-  output wire [7:0] q
+  input        clk,
+  input  [7:0] d,
+  input  [1:0] sel,
+  output [7:0] q
 );
 
-  wire  [7:0] _dff2_q;
-  wire  [7:0] _dff1_q;
-  wire  [7:0] _dff0_q;
   // Variables for output ports
-  logic [7:0] __q_bits;
+  logic [7:0] __q;
 
+  // my_dff8 dff0
   // s.dff0 = my_dff8(s.d)
+  logic [7:0] __dff0__q;
   my_dff8 dff0 (
     .clk (clk),
     .d   (d),
-    .q   (_dff0_q)
+    .q   (__dff0__q)
   );
 
+  // my_dff8 dff1
   // s.dff1 = my_dff8(s.dff0.q)
+  logic [7:0] __dff1__q;
   my_dff8 dff1 (
     .clk (clk),
-    .d   (_dff0_q),
-    .q   (_dff1_q)
+    .d   (__dff0__q),
+    .q   (__dff1__q)
   );
 
+  // my_dff8 dff2
   // s.dff2 = my_dff8(s.dff1.q)
+  logic [7:0] __dff2__q;
   my_dff8 dff2 (
     .clk (clk),
-    .d   (_dff1_q),
-    .q   (_dff2_q)
+    .d   (__dff1__q),
+    .q   (__dff2__q)
   );
 
-  // @comb update():
+  // @comb update()
   always_comb begin
     unique case (sel)
       2'b00:
-        __q_bits = d;
+        __q = d;
       2'b01:
-        __q_bits = _dff0_q;
+        __q = __dff0__q;
       2'b10:
-        __q_bits = _dff1_q;
+        __q = __dff1__q;
       2'b11:
-        __q_bits = _dff2_q;
+        __q = __dff2__q;
     endcase
   end // always_comb
 
-  assign q = __q_bits;
+  assign q = __q;
 endmodule

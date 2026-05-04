@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 import comopy.testcases.ex_HDLBits_no_conn as ex
-from comopy import HDLStage, IRStage, JobPipeline, TranslatorStage
+from comopy import IRStage, JobPipeline, SRStage, TranslatorStage
 from comopy.config import TranslatorConfig, comopy_context
 from comopy.verilator.verilator_stage import VerilatorStage
 from comopy.verilator.vsimulator import VSimulator
@@ -16,7 +16,7 @@ _tests_out = "comopy/tests_out"
 
 def test_VerilatorStage(project_path):
     pipeline = JobPipeline(
-        HDLStage(), IRStage(), TranslatorStage(), VerilatorStage()
+        SRStage(), IRStage(), TranslatorStage(), VerilatorStage()
     )
     top = ex.Andgate(name="top")
 
@@ -46,15 +46,15 @@ def test_VerilatorStage(project_path):
 
 def test_VerilatorStage_error():
     s = VerilatorStage()
-    with pytest.raises(TypeError, match="input must be an HDL.CircuitNode"):
+    with pytest.raises(TypeError, match="input must be a SPYRE CircuitNode"):
         s(1)
 
-    pipeline = JobPipeline(HDLStage(), IRStage(), TranslatorStage())
+    pipeline = JobPipeline(SRStage(), IRStage(), TranslatorStage())
     tree = pipeline(ex.Wire1())
     with pytest.raises(ValueError, match="input must be the root"):
         s(tree.elements[0])
 
-    pipeline = JobPipeline(HDLStage(), IRStage())
+    pipeline = JobPipeline(SRStage(), IRStage())
     tree = pipeline(ex.Wire4())
     with pytest.raises(ValueError, match="has not been .* translator stage"):
         s(tree)

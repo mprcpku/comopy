@@ -1,6 +1,6 @@
 # ComoPy: Co-modeling tools for hardware generation with Python
 #
-# Copyright (C) 2024-2025 Microprocessor R&D Center (MPRC), Peking University
+# Copyright (C) 2024-2026 Microprocessor R&D Center (MPRC), Peking University
 # SPDX-License-Identifier: MIT
 #
 # Author: Chun Yang
@@ -42,7 +42,7 @@ def match_lines(actual: str, expected: str) -> bool:
             )
         if actual_lines[actual_idx] != line:
             raise ValueError(
-                f"Mismatch at line {i} of expected string:\n"
+                f"Mismatch at line {i + 1} of expected string:\n"
                 f"-Expected: {line!r}\n"
                 f"-Actual  : {actual_lines[actual_idx]!r}\n"
                 f"-Actual  :\n{actual}\n"

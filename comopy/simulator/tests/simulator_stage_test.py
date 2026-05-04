@@ -4,14 +4,14 @@
 import pytest
 
 import comopy.testcases.ex_HDLBits_no_conn as ex
-from comopy import HDLStage, IRStage
+from comopy import IRStage, SRStage
 from comopy.simulator.base_simulator import BaseSimulator
 from comopy.simulator.simulator_stage import SimulatorStage
 
 
 def test_SimulatorStage():
     top = ex.Wire1()
-    tree = HDLStage()(top)
+    tree = SRStage()(top)
     tree_ir = IRStage()(tree)
     assert top.simulator is None
     assert not top.simulating
@@ -34,14 +34,14 @@ def test_SimulatorStage():
 
 def test_SimulatorStage_error():
     s = SimulatorStage()
-    with pytest.raises(TypeError, match="input must be an HDL.CircuitNode"):
+    with pytest.raises(TypeError, match="input must be a SPYRE CircuitNode"):
         s(1)
 
-    tree = HDLStage()(ex.Wire1())
+    tree = SRStage()(ex.Wire1())
     tree_ir = IRStage()(tree)
     with pytest.raises(ValueError, match="input must be the root"):
         s(tree_ir.elements[0])
 
-    tree = HDLStage()(ex.Wire4())
+    tree = SRStage()(ex.Wire4())
     with pytest.raises(ValueError, match="has not been .* IR stage"):
         s(tree)

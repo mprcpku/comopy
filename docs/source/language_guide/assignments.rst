@@ -1,7 +1,7 @@
 ..
    ComoPy: Co-modeling tools for hardware generation with Python
 
-   Copyright (C) 2024-2025 Microprocessor R&D Center (MPRC), Peking University
+   Copyright (C) 2024-2026 Microprocessor R&D Center (MPRC), Peking University
    SPDX-License-Identifier: MIT
 
    Author: Chun Yang
@@ -37,7 +37,7 @@ It is used within ``@build`` functions and translates directly to Verilog ``assi
             s.b = Input(8)
             s.result = Output(8)
             s.result = s.a + s.b
-            # Verilog: assign result = a & b;
+            # Verilog: assign result = a + b;
 
 **Drive Checking:**
 The ``@=`` operator performs full compile-time drive checking.

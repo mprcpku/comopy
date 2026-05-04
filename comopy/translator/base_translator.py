@@ -1,6 +1,6 @@
 # ComoPy: Co-modeling tools for hardware generation with Python
 #
-# Copyright (C) 2024-2025 Microprocessor R&D Center (MPRC), Peking University
+# Copyright (C) 2024-2026 Microprocessor R&D Center (MPRC), Peking University
 # SPDX-License-Identifier: MIT
 #
 # Author: Chun Yang
@@ -39,9 +39,9 @@ class BaseTranslator(ABC):
 
     # Concrete methods
     #
-    def emit_to_file(self):
+    def emit_to_file(self, dest_path: Path | None = None) -> None:
         """Emit the code to the destination file."""
         code = self.emit()
-        dest = self.dest_path
+        dest = dest_path if dest_path else self.dest_path
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(code, encoding="utf-8")

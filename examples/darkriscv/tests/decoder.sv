@@ -1,42 +1,44 @@
+`timescale 1ns / 1ps
+
 module Decoder(
-  input  wire        xreset,
-                     flush,
-  input  wire [31:0] insn,
-  output wire        lui,
-                     auipc,
-                     jal,
-                     jalr,
-                     bcc,
-                     lcc,
-                     scc,
-                     mcc,
-                     rcc,
-                     ccc,
-  output wire [4:0]  rd_ptr,
-                     rs1_ptr,
-                     rs2_ptr,
-  output wire [6:0]  opcode,
-  output wire [2:0]  fct3,
-  output wire [6:0]  fct7
+  input         xreset,
+                flush,
+  input  [31:0] insn,
+  output        lui,
+                auipc,
+                jal,
+                jalr,
+                bcc,
+                lcc,
+                scc,
+                mcc,
+                rcc,
+                ccc,
+  output [4:0]  rd_ptr,
+                rs1_ptr,
+                rs2_ptr,
+  output [6:0]  opcode,
+  output [2:0]  fct3,
+  output [6:0]  fct7
 );
 
   // Variables for output ports
-  logic             __lui_bits;
-  logic             __auipc_bits;
-  logic             __jal_bits;
-  logic             __jalr_bits;
-  logic             __bcc_bits;
-  logic             __lcc_bits;
-  logic             __scc_bits;
-  logic             __mcc_bits;
-  logic             __rcc_bits;
-  logic             __ccc_bits;
-  logic      [4:0]  __rd_ptr_bits;
-  logic      [4:0]  __rs1_ptr_bits;
-  logic      [4:0]  __rs2_ptr_bits;
-  logic      [6:0]  __opcode_bits;
-  logic      [2:0]  __fct3_bits;
-  logic      [6:0]  __fct7_bits;
+  logic             __lui;
+  logic             __auipc;
+  logic             __jal;
+  logic             __jalr;
+  logic             __bcc;
+  logic             __lcc;
+  logic             __scc;
+  logic             __mcc;
+  logic             __rcc;
+  logic             __ccc;
+  logic      [4:0]  __rd_ptr;
+  logic      [4:0]  __rs1_ptr;
+  logic      [4:0]  __rs2_ptr;
+  logic      [6:0]  __opcode;
+  logic      [2:0]  __fct3;
+  logic      [6:0]  __fct7;
 
   // Local parameters
   localparam [6:0]  LUI = 55;
@@ -52,39 +54,43 @@ module Decoder(
 
   logic             invalid;
   logic      [31:0] insn_data;
-  assign invalid = flush | xreset;
-  assign __lui_bits = invalid ? 1'h0 : insn[6:0] == LUI;
-  assign __auipc_bits = invalid ? 1'h0 : insn[6:0] == AUIPC;
-  assign __jal_bits = invalid ? 1'h0 : insn[6:0] == JAL;
-  assign __jalr_bits = invalid ? 1'h0 : insn[6:0] == JALR;
-  assign __bcc_bits = invalid ? 1'h0 : insn[6:0] == BCC;
-  assign __lcc_bits = invalid ? 1'h0 : insn[6:0] == LCC;
-  assign __scc_bits = invalid ? 1'h0 : insn[6:0] == SCC;
-  assign __mcc_bits = invalid ? 1'h0 : insn[6:0] == MCC;
-  assign __rcc_bits = invalid ? 1'h0 : insn[6:0] == RCC;
-  assign __ccc_bits = invalid ? 1'h0 : insn[6:0] == CCC;
-  assign insn_data = xreset ? 32'h0 : insn;
-  assign __rd_ptr_bits = xreset ? 5'h0 : insn_data[11:7];
-  assign __rs1_ptr_bits = insn_data[19:15];
-  assign __rs2_ptr_bits = insn_data[24:20];
-  assign __opcode_bits = flush ? 7'h0 : insn_data[6:0];
-  assign __fct3_bits = insn_data[14:12];
-  assign __fct7_bits = insn_data[31:25];
 
-  assign lui = __lui_bits;
-  assign auipc = __auipc_bits;
-  assign jal = __jal_bits;
-  assign jalr = __jalr_bits;
-  assign bcc = __bcc_bits;
-  assign lcc = __lcc_bits;
-  assign scc = __scc_bits;
-  assign mcc = __mcc_bits;
-  assign rcc = __rcc_bits;
-  assign ccc = __ccc_bits;
-  assign rd_ptr = __rd_ptr_bits;
-  assign rs1_ptr = __rs1_ptr_bits;
-  assign rs2_ptr = __rs2_ptr_bits;
-  assign opcode = __opcode_bits;
-  assign fct3 = __fct3_bits;
-  assign fct7 = __fct7_bits;
+  // @build assign_control()
+  assign invalid = flush | xreset;
+  assign __lui = invalid ? 1'h0 : insn[6:0] == LUI;
+  assign __auipc = invalid ? 1'h0 : insn[6:0] == AUIPC;
+  assign __jal = invalid ? 1'h0 : insn[6:0] == JAL;
+  assign __jalr = invalid ? 1'h0 : insn[6:0] == JALR;
+  assign __bcc = invalid ? 1'h0 : insn[6:0] == BCC;
+  assign __lcc = invalid ? 1'h0 : insn[6:0] == LCC;
+  assign __scc = invalid ? 1'h0 : insn[6:0] == SCC;
+  assign __mcc = invalid ? 1'h0 : insn[6:0] == MCC;
+  assign __rcc = invalid ? 1'h0 : insn[6:0] == RCC;
+  assign __ccc = invalid ? 1'h0 : insn[6:0] == CCC;
+
+  // @build assign_fields()
+  assign insn_data = xreset ? 32'h0 : insn;
+  assign __rd_ptr = xreset ? 5'h0 : insn_data[11:7];
+  assign __rs1_ptr = insn_data[19:15];
+  assign __rs2_ptr = insn_data[24:20];
+  assign __opcode = flush ? 7'h0 : insn_data[6:0];
+  assign __fct3 = insn_data[14:12];
+  assign __fct7 = insn_data[31:25];
+
+  assign lui = __lui;
+  assign auipc = __auipc;
+  assign jal = __jal;
+  assign jalr = __jalr;
+  assign bcc = __bcc;
+  assign lcc = __lcc;
+  assign scc = __scc;
+  assign mcc = __mcc;
+  assign rcc = __rcc;
+  assign ccc = __ccc;
+  assign rd_ptr = __rd_ptr;
+  assign rs1_ptr = __rs1_ptr;
+  assign rs2_ptr = __rs2_ptr;
+  assign opcode = __opcode;
+  assign fct3 = __fct3;
+  assign fct7 = __fct7;
 endmodule

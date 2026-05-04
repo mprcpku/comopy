@@ -1,15 +1,17 @@
+`timescale 1ns / 1ps
+
 module ALU(
-  input  wire        rcc,
-  input  wire [2:0]  fct3,
-  input  wire [6:0]  fct7,
-  input  wire [31:0] rs1,
-                     s2_regx,
-                     u2_regx,
-  output wire [31:0] result
+  input         rcc,
+  input  [2:0]  fct3,
+  input  [6:0]  fct7,
+  input  [31:0] rs1,
+                s2_regx,
+                u2_regx,
+  output [31:0] result
 );
 
   // Variables for output ports
-  logic      [31:0] __result_bits;
+  logic      [31:0] __result;
 
   // Local parameters
   localparam [2:0]  ADD = 0;
@@ -28,6 +30,8 @@ module ALU(
   logic      [31:0] d_srx;
   logic      [31:0] d_or;
   logic      [31:0] d_and;
+
+  // @build calculate()
   assign d_add = rcc & fct7[5] ? rs1 - s2_regx : rs1 + s2_regx;
   assign d_sll = rs1 << u2_regx[4:0];
   assign d_slt = {31'h0, $signed(rs1) < $signed(s2_regx)};
@@ -36,7 +40,7 @@ module ALU(
   assign d_srx = fct7[5] ? $signed($signed(rs1) >>> u2_regx[4:0]) : rs1 >> u2_regx[4:0];
   assign d_or = rs1 | s2_regx;
   assign d_and = rs1 & s2_regx;
-  assign __result_bits =
+  assign __result =
     fct3 == ADD
       ? d_add
       : fct3 == SLL
@@ -47,5 +51,5 @@ module ALU(
                   ? d_sltu
                   : fct3 == XOR ? d_xor : fct3 == SRX ? d_srx : fct3 == OR ? d_or : d_and;
 
-  assign result = __result_bits;
+  assign result = __result;
 endmodule

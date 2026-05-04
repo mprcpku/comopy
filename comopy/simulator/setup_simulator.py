@@ -1,16 +1,16 @@
 # ComoPy: Co-modeling tools for hardware generation with Python
 #
-# Copyright (C) 2024-2025 Microprocessor R&D Center (MPRC), Peking University
+# Copyright (C) 2024-2026 Microprocessor R&D Center (MPRC), Peking University
 # SPDX-License-Identifier: MIT
 #
 # Author: Chun Yang
 
 """
-Setup simulators for all HDL modules in a circuit hierarchy.
+Setup simulators for all SPYRE modules in a circuit hierarchy.
 """
 
 from comopy.config import get_comopy_context
-from comopy.hdl import CircuitNode, RawModule
+from comopy.spyre import CircuitNode, RawModule
 from comopy.utils import BasePass
 
 from .base_simulator import BaseSimulator
@@ -25,7 +25,7 @@ class SetupSimulator(BasePass):
     _sim_class: type[BaseSimulator]
     _auto_type: bool = False
 
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
         self._auto_type = False
         config = get_comopy_context().sim_config
@@ -55,19 +55,19 @@ class SetupSimulator(BasePass):
                 f"Simulator for '{top_module.name}' has already been set up."
             )
 
-        for node in tree:
-            if node.is_assembled_module:
-                module = node.obj
-                assert isinstance(module, RawModule)
-                assert module.simulator is None
-                try:
-                    sim = self._sim_class(node)  # type: ignore[call-arg]
-                    module.attach_simulator(sim)
-                except ValueError:
-                    # Cycle detected in static scheduling
-                    if not self._auto_type:
-                        raise
-                    sim = EventSimulator(node)
-                    module.attach_simulator(sim)
+        for node in tree.iter_bfs(RawModule):
+            assert node.is_assembled_module
+            module = node.obj
+            assert isinstance(module, RawModule)
+            assert module.simulator is None
+            try:
+                sim = self._sim_class(node)  # type: ignore[call-arg]
+                module.attach_simulator(sim)
+            except ValueError:
+                # Cycle detected in static scheduling
+                if not self._auto_type:
+                    raise
+                sim = EventSimulator(node)
+                module.attach_simulator(sim)
 
         return tree

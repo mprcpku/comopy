@@ -1,15 +1,15 @@
 # ComoPy: Co-modeling tools for hardware generation with Python
 #
-# Copyright (C) 2024-2025 Microprocessor R&D Center (MPRC), Peking University
+# Copyright (C) 2024-2026 Microprocessor R&D Center (MPRC), Peking University
 # SPDX-License-Identifier: MIT
 #
 # Author: Chun Yang
 
 """
-Simple simulator for executing all behavioral blocks within an HDL module.
+Simple simulator for executing all behavioral blocks within a SPYRE module.
 """
 
-import comopy.hdl as HDL
+import comopy.spyre as sr
 
 from .base_simulator import BaseSimulator
 
@@ -17,25 +17,25 @@ from .base_simulator import BaseSimulator
 class SimpleSimulator(BaseSimulator):
     """A simple simulator that executes all behavioral blocks in a module."""
 
-    _module_node: HDL.CircuitNode
-    _module: HDL.RawModule
+    _module_node: sr.CircuitNode
+    _module: sr.RawModule
     _evaluated: bool
     _in_port_bits: dict[str, int]  # port name -> saved value
 
-    def __init__(self, module_node: HDL.CircuitNode):
-        assert isinstance(module_node, HDL.CircuitNode)
+    def __init__(self, module_node: sr.CircuitNode) -> None:
+        assert isinstance(module_node, sr.CircuitNode)
         assert module_node.is_assembled_module
-        assert isinstance(module_node.obj, HDL.RawModule)
+        assert isinstance(module_node.obj, sr.RawModule)
         self._module_node = module_node
         self._module = module_node.obj
         self._evaluated = False
         self._in_port_bits = {}
 
     @property
-    def module(self) -> HDL.RawModule:
+    def module(self) -> sr.RawModule:
         return self._module
 
-    def start(self):
+    def start(self) -> None:
         """Start the simulation."""
         assert self._module_node.is_root
         assert not self._module.simulating
@@ -43,7 +43,7 @@ class SimpleSimulator(BaseSimulator):
             node.obj.simulating = True
         self._init_all_module_ports()
 
-    def _init_all_module_ports(self):
+    def _init_all_module_ports(self) -> None:
         """Initialize all module ports. Internal use only for start()."""
         assert self._module.simulating
         assert not self._evaluated, "UNIMPLEMENTED"  # stop -> start
@@ -51,15 +51,15 @@ class SimpleSimulator(BaseSimulator):
         self._evaluated = True
         self.__init_ports()
 
-    def __init_ports(self):
+    def __init_ports(self) -> None:
         assert not self._in_port_bits
         for port in self._module.all_ports:
-            assert isinstance(port, HDL.Wire) and port.is_port
+            assert isinstance(port, sr.Wire) and port.is_port
             assert not port.is_inout_port, "UNIMPLEMENTED"
             if port.is_input_port:
                 self._in_port_bits[port.name] = port.data_bits.unsigned
 
-    def stop(self):
+    def stop(self) -> None:
         """Stop the simulation."""
         assert self._module_node.is_root
         assert self._module.simulating
@@ -101,18 +101,18 @@ class SimpleSimulator(BaseSimulator):
         triggered = set()
         for name in saved_ports:
             port = getattr(self._module, name, None)
-            assert isinstance(port, HDL.Wire) and port.is_port
+            assert isinstance(port, sr.Wire) and port.is_port
             if port.data_bits.unsigned != saved_ports[name]:
                 triggered.add(name)
         return triggered
 
     def __active_seq_blocks(
         self, active_inputs: set[str]
-    ) -> list[HDL.Behavior]:
+    ) -> list[sr.Behavior]:
         active_blocks = []
         for block in self._module_node.seq_blocks:
-            assert isinstance(block, HDL.Behavior)
-            assert block.kind == HDL.Behavior.Kind.SEQ_BLOCK
+            assert isinstance(block, sr.Behavior)
+            assert block.kind == sr.Behavior.Kind.SEQ_BLOCK
             for port in block.edges.pos_edges:
                 if port in active_inputs and self._in_port_bits[port] == 0:
                     active_blocks.append(block)
@@ -124,22 +124,22 @@ class SimpleSimulator(BaseSimulator):
                         break
         return active_blocks
 
-    def __update_seq_block(self, block: HDL.Behavior):
+    def __update_seq_block(self, block: sr.Behavior) -> None:
         for name in block.deps.writes:
             signal = getattr(self._module, name, None)
-            assert isinstance(signal, HDL.Signal)
+            assert isinstance(signal, sr.Signal)
             signal.flip()
 
-    def __save_ports(self, saved_ports: dict[str, int]):
+    def __save_ports(self, saved_ports: dict[str, int]) -> None:
         for name in saved_ports:
             port = getattr(self._module, name, None)
-            assert isinstance(port, HDL.Wire) and port.is_port
+            assert isinstance(port, sr.Wire) and port.is_port
             saved_ports[name] = port.data_bits.unsigned
 
-    def tick(self):
+    def tick(self) -> None:
         """Run one clock cycle."""
         assert self._module_node.is_root
-        if not isinstance(self._module, HDL.Module):
+        if not isinstance(self._module, sr.Module):
             raise RuntimeError("tick() requires a Module with clock")
         self._module.clk /= 0
         self.evaluate()

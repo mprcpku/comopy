@@ -1,15 +1,15 @@
 # ComoPy: Co-modeling tools for hardware generation with Python
 #
-# Copyright (C) 2024-2025 Microprocessor R&D Center (MPRC), Peking University
+# Copyright (C) 2024-2026 Microprocessor R&D Center (MPRC), Peking University
 # SPDX-License-Identifier: MIT
 #
 # Author: Chun Yang
 
 """
-All predefined Bits<N>, b<N> types and constants.
+Predefined Bits types and constants.
+
+- b<N>: Type for N-bit constants (e.g., b8(0xAB) corresponds to Verilog 8'hAB).
+- TRUE, FALSE, ASC, DESC: Commonly used 1-bit constants.
 """
 
-from .datatypes.bits_n import *
-from .datatypes.bits_n import _all_BitsN, _all_bitsN
-
-__all__ = ["FALSE", "TRUE", "ASC", "DESC"] + _all_BitsN + _all_bitsN
+from .bitvals.bits_n import *
